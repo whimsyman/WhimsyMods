@@ -1,0 +1,36 @@
+@font-face{font-family:"WM Pixel";font-display:swap;src:url("assets/pixel.woff2") format("woff2")}
+.wm-banner{
+  container-type:inline-size;position:relative;display:flex;align-items:center;justify-content:center;
+  isolation:isolate;border-radius:16px;box-sizing:border-box
+}
+.wm-sky,.wm-land{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden}
+.wm-sky{
+  z-index:-1;
+  background:radial-gradient(ellipse at 52% 64%,var(--wm-0),transparent 60%),
+    linear-gradient(180deg,var(--wm-3) -14%,var(--wm-2) 30%,var(--wm-1) 72%,var(--wm-3) 110%)
+}
+.wm-card{aspect-ratio:2.04;border-radius:0}
+.wm-banner .wm-art{
+  display:block;object-fit:contain;width:44%;height:84%;max-width:none;position:absolute;
+  filter:drop-shadow(0 7px 3px #110d2833) drop-shadow(0 2px 0 #140f2722);
+  transition:transform .3s cubic-bezier(.25,.6,.3,1.4)
+}
+.wm-detail{justify-content:flex-start;min-height:clamp(140px,21vw,256px);margin:2% 0}
+.wm-detail .wm-art{left:4%;width:29%;height:112%}
+.wm-detail .wm-sky{box-shadow:inset 0 0 0 1px #ffffff26}
+.wm-detail .wm-sky:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 17%,var(--wm-4) 80%);opacity:.38}
+.wm-title{
+  color:white;margin-left:36%;width:60%;text-align:left;overflow-wrap:anywhere;line-height:.9;
+  font:400 1em/.9 "WM Pixel",monospace;padding:3.5cqi 0 4.3cqi;
+  filter:drop-shadow(0 .36cqi 0 var(--wm-4)) drop-shadow(0 .23cqi 0 var(--wm-4))
+}
+.wm-title span,.wm-title small{
+  display:block;font:inherit;font-size:var(--wm-scale);text-shadow:0 0 .15em var(--wm-4);
+  -webkit-text-stroke:.075em var(--wm-4);paint-order:stroke fill;letter-spacing:0;text-transform:none
+}
+.wm-title small{margin-top:.7cqi;color:var(--wm-0);font-size:max(18px,3.9cqi);-webkit-text-stroke:.11em var(--wm-4)}
+@container (max-width:540px){
+  .wm-title span{font-size:max(32px,var(--wm-scale))}
+  .wm-title small{margin-top:1.2cqi;font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.wm-banner .wm-art{transition:none}}

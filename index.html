@@ -1,4 +1,47 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Whimsy Mods</title><link rel="icon" href="assets/brand.svg">
-<style>@font-face{font-family:Pixel;src:url(assets/pixel.woff2)}@font-face{font-family:Body;src:url(assets/body.woff2)}body{font:18px Body,sans-serif;background:#110f1b;color:white;text-align:center;margin:0}header{padding:8vw 7vw;background:linear-gradient(90deg,#100c2588,transparent),url(assets/valley.webp) center/cover;text-align:left}h1{font:clamp(50px,8vw,125px)/.92 Pixel;margin:0;text-shadow:0 4px #432662}span{color:#c0a0ff}main{padding:42px 20px}p{color:#ddd6f2}main img{width:215px}</style>
-</head><body><header><h1>Whimsy <span>Mods</span></h1><p>Minecraft mods by Whimsy</p></header><main><img src="assets/chest.webp" alt=""><h2>Mods coming soon</h2><p>Check back for the first release.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f19">
+  <meta name="description" content="Explore Minecraft mods by Whimsy. Find downloads, supported versions, screenshots and release notes.">
+  <meta property="og:title" content="Whimsy Mods">
+  <meta property="og:image" content="https://mods.justloofy.dev/assets/valley.webp">
+  <title>Whimsy Mods · Minecraft mods by Whimsy</title>
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/pixel.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/body.woff2" crossorigin>
+  <link rel="stylesheet" href="banner.css">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap top">
+      <a href="#home" class="brand" aria-label="Whimsy Mods home"><img alt="" src="assets/brand.svg" width="42" height="42"><span>Whimsy <b>Mods</b></span></a>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#mods">Mods</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="tools">
+        <a href="https://github.com/whimsyman" target="_blank" rel="noopener noreferrer" class="github" aria-label="Whimsy on GitHub"><i data-icon="github"></i><span>GitHub</span><i data-icon="arrow-up-right" data-size="16"></i></a>
+        <button id="theme" aria-label="Switch to light mode"></button>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript>Enable JavaScript to browse Whimsy Mods.</noscript>
+  </main>
+  <footer>
+    <div class="wrap footer-line">
+      <span><img alt="" src="assets/brand.svg" width="27" height="27"> © <span id="year"></span> Whimsy Mods</span>
+      <span>Not affiliated with Mojang or Microsoft.</span>
+    </div>
+    <div class="wrap local" hidden></div>
+  </footer>
+  <dialog id="gallery" aria-label="Screenshot viewer"></dialog>
+</body>
+</html>
