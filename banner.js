@@ -70,6 +70,6 @@ export function banner(mod, type = 'card') {
   return `<div class="wm-banner wm-${detail ? 'detail' : 'card'}" style="${style}">
     <div class="wm-sky">${landscape(mod.id || mod.name, detail)}</div>
     <img class="wm-art" src="${escapeText(src)}" alt="" decoding="async">
-    ${detail ? `<div class="wm-title"><span style="--wm-scale:${Math.max(4.8, Math.min(9.8,103 / Math.max(1, mod.name.length)))}cqi">${escapeText(mod.name)}</span><small>by Whimsy</small></div>` : ''}
+    ${detail ? `<div class="wm-title"><span style="--wm-scale:${Math.max(5.8, Math.min(10.4,124 / Math.max(1, mod.name.length)))}cqi">${escapeText(mod.name)}</span><small>by Whimsy</small></div>` : ''}
   </div>`
 }
