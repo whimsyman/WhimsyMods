@@ -71,7 +71,7 @@
       "id": "bloodlines",
       "name": "Bloodlines",
       "summary": "Hunt by moonlight, breathe underwater, or split into a trio of slimes. Pick from 31 starting bloodlines or build your own with visual blocks or Lua.",
-      "description": "Your first choice changes where you wake up. A Delver starts underground with a headlamp and a knack for finding ore. A Merling starts at sea, where breathing is easy and a trip onto dry land takes planning.\n\nChoose from 31 starting bloodlines, including Human, and discover five more through play. Slip into fox form as a Kitsune, call down lightning as a Stormcaller, or bounce through caves as a Slimeborn. Each choice comes with tradeoffs. A slime can shrug off a long fall, but it can’t hold a pickaxe.\n\nWhen you join a world, turn the model and try its animations before you choose. Press R and G to use your abilities and B to check your traits and mastery. You can turn off character or first-person animations in Settings under Display.\n\nPress K to build your own bloodline with visual blocks or Lua. Share it with friends or add it to a server. Players receive the server’s bloodlines and textures when they join.\n\nThis build needs Minecraft Java Edition 26.3, NeoForge 26.3.0.97 or newer for 26.3, and Java 25. For multiplayer, install the same Bloodlines JAR on the server and every client.",
+      "description": "Your first choice changes where you wake up. A Delver starts underground with a headlamp and a knack for finding ore. A Merling starts at sea, where breathing is easy and a trip onto dry land takes planning.\n\nChoose from 42 starting bloodlines, including Human, and discover five more through play. Slip into fox form as a Kitsune, call down lightning as a Stormcaller, or bounce through caves as a Slimeborn. Each choice comes with tradeoffs. A slime can shrug off a long fall, but it can’t hold a pickaxe.\n\nWhen you join a world, turn the model and try its animations before you choose. Press R and G to use your abilities and B to check your traits and mastery. You can turn off character or first-person animations in Settings under Display.\n\nPress K to build your own bloodline with visual blocks or Lua. Share it with friends or add it to a server. Players receive the server’s bloodlines and textures when they join.\n\nThis build needs Minecraft Java Edition 26.3, NeoForge 26.3.0.97 or newer for 26.3, and Java 25. For multiplayer, install the same Bloodlines JAR on the server and every client.",
       "color": "#f94848",
       "image": "media/d144130122f2854b4027e69548e8d2d02d3c87e6847d6580eb380feea1e07383.png",
       "category": "Magic",
@@ -82,6 +82,14 @@
         "website": ""
       },
       "files": [
+        {
+          "version": "8.0.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/d7ae99624294a7b652b59155b053cb44802d94c0e7b4c0303c2ed8c7fb29f791.jar",
+          "notes": "- 42 bloodlines, including six entirely new ones.\n- 126 unlockable abilities, three for every bloodline.\n- 256 procedural casting animation variations with different arm movements, stances and follow-throughs.\n- 27 idle animations, nine movement styles and improved first-person animations.\n- Animated character accessories, new textures and particle effects.\n- Expanded mastery menus, ability previews and synchronized cooldowns."
+        },
         {
           "version": "7.1.1",
           "minecraft": "26.3",
