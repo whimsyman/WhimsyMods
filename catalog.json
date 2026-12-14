@@ -1,3 +1,79 @@
 {
-  "mods": []
+  "mods": [
+    {
+      "id": "bloodlines",
+      "name": "Bloodlines",
+      "summary": "Hunt by moonlight, breathe underwater, or split into a trio of slimes. Pick from 31 starting bloodlines or build your own with visual blocks or Lua.",
+      "description": "Your first choice changes where you wake up. A Delver starts underground with a headlamp and a knack for finding ore. A Merling starts at sea, where breathing is easy and a trip onto dry land takes planning.\n\nChoose from 31 starting bloodlines, including Human, and discover five more through play. Slip into fox form as a Kitsune, call down lightning as a Stormcaller, or bounce through caves as a Slimeborn. Each choice comes with tradeoffs. A slime can shrug off a long fall, but it can’t hold a pickaxe.\n\nWhen you join a world, turn the model and try its animations before you choose. Press R and G to use your abilities and B to check your traits and mastery. You can turn off character or first-person animations in Settings under Display.\n\nPress K to build your own bloodline with visual blocks or Lua. Share it with friends or add it to a server. Players receive the server’s bloodlines and textures when they join.\n\nThis build needs Minecraft Java Edition 26.3, NeoForge 26.3.0.97 or newer for 26.3, and Java 25. For multiplayer, install the same Bloodlines JAR on the server and every client.",
+      "color": "#f94848",
+      "image": "media/d144130122f2854b4027e69548e8d2d02d3c87e6847d6580eb380feea1e07383.png",
+      "category": "Magic",
+      "links": {
+        "modrinth": "",
+        "curseforge": "https://www.curseforge.com/minecraft/mc-mods/bloodlines-forge",
+        "github": "",
+        "website": ""
+      },
+      "files": [
+        {
+          "version": "7.1.1",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/390ab98d610874f71af33850172c5c438319e06c2cc2376b7dbaeb4f35c1e257.jar",
+          "notes": ""
+        }
+      ],
+      "screenshots": [
+        {
+          "image": "media/f10bb16eb81b64bf2c9ee8bb7887fa3aa91e6c356c48aa259a9f142fe6fb7b56.png",
+          "caption": ""
+        },
+        {
+          "image": "media/0839c00f3a1b14af6692c3de2131a6f12593ce764e376acc4fab259bcd369613.png",
+          "caption": ""
+        },
+        {
+          "image": "media/93b658f34f93a3dbea97e0d90383c283e4b38e5c96ab4c14c6876822a1692177.png",
+          "caption": ""
+        },
+        {
+          "image": "media/888888fd22aedb0c831e84e9b4b0e30fc07448999af250bde2fa7769dd84a953.png",
+          "caption": ""
+        },
+        {
+          "image": "media/3b048d1d46da417d0bab4612c92f6eaacf4d0911b16885b313308a2e9a29d48e.png",
+          "caption": ""
+        },
+        {
+          "image": "media/e283bf6d540dbfe6baab6eb5626426e10912a9925d1328ab1e4f1d35a21f2867.png",
+          "caption": ""
+        },
+        {
+          "image": "media/7d7e4d1d156e54cb88f4c268626afd372d0dca32df17f1a513413b1606b33327.png",
+          "caption": ""
+        },
+        {
+          "image": "media/b70524b0323fbd19c133ad4e7a4385210dce792d0f4acc2069a8e15de9e569f8.png",
+          "caption": ""
+        },
+        {
+          "image": "media/29f29a9bf649d031223717766e3f5f0b54ea90fa1c55c5adc710522fab85f884.png",
+          "caption": ""
+        },
+        {
+          "image": "media/f7c0ee9df770dcbe6efff7d47b1c1cd05eb4a2e9eb533a05ca9261cee79f74e4.png",
+          "caption": ""
+        },
+        {
+          "image": "media/26d3e3cfc858ae6adfe4e1d140dc783d2843a13f00a214e048a3bdafd97a6cf6.png",
+          "caption": ""
+        },
+        {
+          "image": "media/376b07c464a2c4612633b65f1f9b33bfb4ded900093b3d442112d6fbe2c15349.png",
+          "caption": ""
+        }
+      ]
+    }
+  ]
 }
