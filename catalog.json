@@ -1,6 +1,73 @@
 {
   "mods": [
     {
+      "id": "keystone",
+      "name": "Keystone",
+      "summary": "Preview block placement, trace redstone, search chests and arrange your HUD. Keystone brings 113 client-side tools and settings together in one Fabric mod.",
+      "description": "Line up a tricky stair before placing it, read signal strength along a redstone circuit, or find a stack in a full chest. Keystone puts building, redstone, survival and inventory tools in one client-side Fabric mod.\n\nPress K to browse the tools, then use Ctrl + F to search their settings. Star your favourites and open them with Alt + K. On the Quick Menu, number keys 1–9 toggle tools and Shift plus a number opens their settings.\n\nChoose a preset for a building project or a survival world, or make your own. Move and resize HUD elements in the editor, set individual tools to run only in selected modes, and track a waypoint with .wp track followed by its name.\n\nInstall Keystone 2.0.0 and Fabric API for Minecraft 26.3 in your mods folder. Use Java 25 and Fabric Loader 0.19.5 or newer. Mod Menu is optional. If Iris uses K, try Ctrl + K instead.\n\nSome tools need creative mode or server permission. Check the server rules before using gameplay helpers. In multiplayer, Keystone signals its presence through a skin setting so other Keystone users can display a badge. Hiding badges only affects your view.",
+      "color": "#c6b353",
+      "image": "media/bae5d9d1ded5301ace5bbc82ccaae488e98d0b6eee26fd0dd0f0b3c0dfa9d939.png",
+      "category": "Utility",
+      "links": {
+        "modrinth": "",
+        "curseforge": "https://www.curseforge.com/minecraft/mc-mods/keystone",
+        "github": "",
+        "website": ""
+      },
+      "files": [
+        {
+          "version": "2.0.0",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/c06723c0b9da04387cb9a79e0f2158be088d75e1cba34e1035a9c0d23ca20ed7.jar",
+          "notes": "Keystone 2.0 introduces side-by-side settings, a Quick Menu, a movable HUD editor and per-tool game mode rules. This version also updates placement previews, redstone probes, inventory search and waypoint tracking."
+        }
+      ],
+      "screenshots": [
+        {
+          "image": "media/97cf3af7b1ef46c4d0cfebb9809e3dd7ec74e28fceb5a57585331853a2e4c461.png",
+          "caption": ""
+        },
+        {
+          "image": "media/a926b00236bfa70ff85c6b157ee7825449b31bf8454c7c54d96f8a896d86284e.png",
+          "caption": ""
+        },
+        {
+          "image": "media/8d285d16fec163c7314f4f252e2fc76f2698e464611d974339497388856a1034.png",
+          "caption": ""
+        },
+        {
+          "image": "media/9ac1ce51156856393dbb86d5dccc1ed12f33c7046ef58a3ed660ee07f8cb3c45.png",
+          "caption": ""
+        },
+        {
+          "image": "media/bcebea2bc3f454d202c746800425e4283c910431e62afce2a96256389c411383.png",
+          "caption": ""
+        },
+        {
+          "image": "media/b51b227dcb0613e59fba6d4d39e78022ea76156cc278264e219ab2c233b88d05.png",
+          "caption": ""
+        },
+        {
+          "image": "media/507f8397305724be6489fca1a3202abb43f71ff570bea767d4dd43863ad0192d.png",
+          "caption": ""
+        },
+        {
+          "image": "media/c7d41f11f943d447f5f64a656972343d0512e3983b17ebe79fe27b712702a24a.png",
+          "caption": ""
+        },
+        {
+          "image": "media/56293e5759312a9c2bd68b36ed1ee70d6870eede3397ca2f44b14196c32e000e.png",
+          "caption": ""
+        },
+        {
+          "image": "media/76c3057e132a4dc59319d080f49b83b37bd99958db65fcddcc6e47e8670e4149.png",
+          "caption": ""
+        }
+      ]
+    },
+    {
       "id": "bloodlines",
       "name": "Bloodlines",
       "summary": "Hunt by moonlight, breathe underwater, or split into a trio of slimes. Pick from 31 starting bloodlines or build your own with visual blocks or Lua.",
