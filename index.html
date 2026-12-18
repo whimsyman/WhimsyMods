@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100f19">
+  <meta name="theme-color" content="#181825">
   <meta name="description" content="Explore Minecraft mods by Whimsy. Find downloads, supported versions, screenshots and release notes.">
   <meta property="og:title" content="Whimsy Mods">
-  <meta property="og:image" content="https://mods.justloofy.dev/assets/valley.webp">
+  <meta property="og:image" content="https://mods.justloofy.dev/assets/meadow.png">
   <title>Whimsy Mods · Minecraft mods by Whimsy</title>
   <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/pixel.woff2" crossorigin>
@@ -21,13 +21,20 @@
     <div class="wrap top">
       <a href="#home" class="brand" aria-label="Whimsy Mods home"><img alt="" src="assets/brand.svg" width="42" height="42"><span>Whimsy <b>Mods</b></span></a>
       <nav class="nav" id="nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
         <a href="#mods">Mods</a>
         <a href="#about">About</a>
       </nav>
       <div class="tools">
         <a href="https://github.com/whimsyman" target="_blank" rel="noopener noreferrer" class="github" aria-label="Whimsy on GitHub"><i data-icon="github"></i><span>GitHub</span><i data-icon="arrow-up-right" data-size="16"></i></a>
-        <button id="theme" aria-label="Switch to light mode"></button>
+        <button id="theme" aria-label="Switch to light mode">
+          <svg viewBox="0 0 52 26" width="52" height="26" aria-hidden="true" shape-rendering="crispEdges">
+            <g class="night"><path fill="#fffbe3" d="M8 6h7v2h3v3h1v5h-2v2h-2v2H8v-2H6v-2H4v-6h2V8h2z"/>
+            <path fill="#a7aeda" d="M9 9h3v3H9zm4 6h2v3h-2zM7 14h2v2H7z"/>
+            <path fill="#eeeaff" d="M26 7h2v2h-2zm12 7h2v2h-2zm6-9h2v2h-2zM28 16h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/></g>
+            <g class="day"><path fill="#fff" d="M2 16h5v-4h5V9h7v4h3v3h5v3H2z"/>
+            <path fill="#ffbd32" d="M33 6h14v14H33z"/><path fill="#fff78a" d="M34 6h12v12H34z"/></g>
+          </svg>
+        </button>
         <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><i data-icon="menu"></i></button>
       </div>
     </div>
