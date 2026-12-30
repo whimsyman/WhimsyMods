@@ -411,8 +411,8 @@
           "channel": "Release",
           "url": "media/ad427d309972a2f19e652764e04d44de032f9eb73764cf254474da2fa26f5a4d.jar",
           "filename": "bloodlines-8.0.0-mc26.3.jar",
-          "title": "Bloodlines 8.0.0 - NeoForge 26.3 (December 15)",
-          "description": "The December 15 build of Mastery for NeoForge 26.3.",
+          "title": "Bloodlines 8.0.0 - NeoForge 26.3 (Build 2)",
+          "description": "Second Mastery build for NeoForge 26.3. Install the same build on the server and each client.",
           "notes": "Choose from 37 starting bloodlines and discover five ascended forms. Check the Mastery tab to preview techniques and use Z, X and V as you unlock them. The network protocol changed, so update all players and the server together.\n\nBuilt for NeoForge 26.3.0.97 and Java 25."
         },
         {
@@ -422,8 +422,8 @@
           "channel": "Release",
           "url": "media/d7ae99624294a7b652b59155b053cb44802d94c0e7b4c0303c2ed8c7fb29f791.jar",
           "filename": "bloodlines-8.0.0-neoforge-mc26.3.jar",
-          "title": "Bloodlines 8.0.0 - NeoForge 26.3 (December 14)",
-          "description": "Original December 14 release of Mastery. A December 15 build is also available for NeoForge 26.3.",
+          "title": "Bloodlines 8.0.0 - NeoForge 26.3 (Build 1)",
+          "description": "Original Mastery release for NeoForge 26.3. For a new installation of 8.0.0, choose Build 2.",
           "notes": "- 42 bloodlines, including six entirely new ones.\n- 126 unlockable abilities, three for every bloodline.\n- 256 procedural casting animation variations with different arm movements, stances and follow-throughs.\n- 27 idle animations, nine movement styles and improved first-person animations.\n- Animated character accessories, new textures and particle effects.\n- Expanded mastery menus, ability previews and synchronized cooldowns."
         },
         {

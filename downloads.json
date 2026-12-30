@@ -1,6 +1,6 @@
 {
   "keystone": {
-    "site": 0,
+    "site": 13,
     "tag": "downloads-keystone",
     "files": {
       "media/c06723c0b9da04387cb9a79e0f2158be088d75e1cba34e1035a9c0d23ca20ed7.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-keystone/keystone-2.0.0-fabric-mc26.3.jar",
@@ -20,7 +20,7 @@
     "curseforge": 141
   },
   "bloodlines": {
-    "site": 0,
+    "site": 31,
     "tag": "downloads-bloodlines",
     "files": {
       "media/aa0ae43d2b80d158f56be03a96152766c599219359a506746f8f4a17404e16a2.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-9.0.0-26.4.jar",

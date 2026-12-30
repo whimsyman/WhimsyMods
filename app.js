@@ -221,13 +221,21 @@ function about() {
   paintScene()
 }
 
+function releaseTitle(mod, file) {
+  const base = mod.name+' '+file.version+' - '+file.loader+' '+file.minecraft
+  const title = file.title || ''
+  const revision = title.startsWith(base) && /^ \(Build [1-9]\d*\)$/.test(title.slice(base.length))
+  return {title: title===base || revision ? '' : title, build: revision ? title.slice(base.length+2,-1) : ''}
+}
+
 function download(file, mod, content, css = 'btn') {
   if (!file.url) return `<span class="${css} sample" title="Example release">${content}</span>`
   const jar = /^media\/[a-f0-9]{64}\.jar$/.test(file.url)
   if (!jar && !/^https:\/\//i.test(file.url)) return ''
   const filename = /^[a-z0-9][\w.+-]{0,159}\.jar$/i.test(file.filename || '') ? file.filename : [mod.id, file.version, file.loader, file.minecraft].join('-').replace(/[^a-z0-9._-]/gi,'_')+'.jar'
   const href = jar && !demo && !preview ? trackedURL(mod,file) : file.url
-  return `<a href="${esc(href)}" ${jar ? `download="${filename}"` : ext} aria-label="Download ${esc(mod.name)} ${esc(file.version)} for ${esc(file.loader)} ${esc(file.minecraft)}" class="${css}">${content}</a>`
+  const {build} = releaseTitle(mod,file)
+  return `<a href="${esc(href)}" ${jar ? `download="${filename}"` : ext} aria-label="Download ${esc(mod.name)} ${esc(file.version)}${build ? ' '+esc(build) : ''} for ${esc(file.loader)} ${esc(file.minecraft)}" class="${css}">${content}</a>`
 }
 function platforms(mod) {
   const links = [['curseforge','CurseForge'],['modrinth','Modrinth'],['github','GitHub'],['website','Website']]
@@ -348,11 +356,11 @@ function filesTab(m) {
     ${m.files.length ? '<div id="releases"></div>' : '<p class="muted">No files yet.</p>'}</section>`
 }
 function releaseRow(m, f) {
-  const title = f.title && f.title !== `${m.name} ${f.version} - ${f.loader} ${f.minecraft}` ? f.title : ''
+  const {title,build} = releaseTitle(m,f)
   const label = f.notes ? 'Changelog' : 'Details'
   const heading = `
     ${title ? `<span class="release-title">${esc(title)}</span>` : ''}
-    <span class="file-heading"><strong>v${esc(f.version)}</strong><span class="chip ${esc(f.channel)}">${esc(f.channel)}</span></span>
+    <span class="file-heading"><strong>v${esc(f.version)}</strong><span class="chip ${esc(f.channel)}" title="${esc(f.channel)}">${build ? '<span class="sr">'+esc(f.channel)+' </span>'+esc(build) : esc(f.channel)}</span></span>
     <span class="meta" title="Minecraft ${esc(f.minecraft)}">${grass}<span class="mc-label">Minecraft</span> ${esc(f.minecraft)}</span>
     <span class="meta">${icon('layers',15)} ${esc(f.loader)}</span>`
   const info = f.description || f.notes
