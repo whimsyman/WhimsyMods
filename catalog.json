@@ -70,8 +70,8 @@
     {
       "id": "bloodlines",
       "name": "Bloodlines",
-      "summary": "Hunt by moonlight, breathe underwater, or split into a trio of slimes. Pick from 31 starting bloodlines or build your own with visual blocks or Lua.",
-      "description": "Your first choice changes where you wake up. A Delver starts underground with a headlamp and a knack for finding ore. A Merling starts at sea, where breathing is easy and a trip onto dry land takes planning.\n\nChoose from 42 starting bloodlines, including Human, and discover five more through play. Slip into fox form as a Kitsune, call down lightning as a Stormcaller, or bounce through caves as a Slimeborn. Each choice comes with tradeoffs. A slime can shrug off a long fall, but it can’t hold a pickaxe.\n\nWhen you join a world, turn the model and try its animations before you choose. Press R and G to use your abilities and B to check your traits and mastery. You can turn off character or first-person animations in Settings under Display.\n\nPress K to build your own bloodline with visual blocks or Lua. Share it with friends or add it to a server. Players receive the server’s bloodlines and textures when they join.\n\nThis build needs Minecraft Java Edition 26.3, NeoForge 26.3.0.97 or newer for 26.3, and Java 25. For multiplayer, install the same Bloodlines JAR on the server and every client.",
+      "summary": "Pick from 37 bloodlines, master new powers and discover five ascensions. Follow a family across three dimensions in Borrowed Names, or write your own story.",
+      "description": "Mara ferries families across the river. One winter, her brother disappears. A piece of paper in your pocket starts to fill with handwriting you recognize as your own.\n\n## Borrowed Names\nCycle Difficulty past Hard to Bloodlines when you create a world. You’ll play with Normal combat and a 14-chapter story. Your bloodline determines the first memory you recover. Guard the families with provisions or draw their pursuers away. The route you take changes the clues you’ll need later.\n\nRead the journal from your character sheet with B or type /bloodline story. Collect paper and a torch to start. Your progress belongs to you, even in a shared world. Travel through the Nether and the End, then decide what becomes of the family ledger. Other difficulty choices keep the usual open-ended game.\n\n## Who will you become?\nStart underground as a Delver and follow ore by headlamp. Learn to survive on land as a Merling. Slip through tiny openings as Shrunk, stalk the night as a Werewolf or call down lightning as a Stormcaller. There are 37 starting bloodlines, five ascensions and 126 mastery techniques.\n\n## Play your way\nTry the outfits and animations in the chooser. Press R and G for powers, Z, X and V for unlocked techniques, or B for your sheet. On a controller, open the sheet with D-pad up and use LB and RB for powers. Reduced motion and HUD placement are in Settings.\n\nPress K to build your own bloodline with visual blocks or Lua. Friends can use your custom bloodlines when they join your world.\n\n## Install\nChoose your Minecraft version, then the matching loader. Put one Bloodlines JAR in your mods folder. Use the same build on the server and every client. Fabric also needs Fabric API. LuaJ is included. Back up existing worlds before upgrading.\n\nMinecraft 1.20.1 uses Java 17. Minecraft 1.21.1 uses Java 21. Minecraft 26.3 and 26.4 use Java 25. Each file lists its tested loader version.\n\n## Playing with MCA Reborn\nFinish creating your MCA character first. The bloodline chooser will follow. We tested MCA Reborn 7.7.7 on all three 1.20.1 builds, 7.8.8 on 1.21.1, and 8.2.1 and 8.2.3 on 26.3. MCA compatibility on 26.4 remains unverified.",
       "color": "#f94848",
       "image": "media/d144130122f2854b4027e69548e8d2d02d3c87e6847d6580eb380feea1e07383.png",
       "category": "Magic",
@@ -82,6 +82,94 @@
         "website": ""
       },
       "files": [
+        {
+          "version": "9.0.0",
+          "minecraft": "26.4",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/aa0ae43d2b80d158f56be03a96152766c599219359a506746f8f4a17404e16a2.jar",
+          "filename": "bloodlines-9.0.0+26.4.jar",
+          "title": "Bloodlines 9.0.0 - NeoForge 26.4",
+          "description": "Borrowed Names for Minecraft Java 26.4. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with NeoForge 26.4.0.33-beta and Java 25. Install the same build on every client and the server. Keep only one Bloodlines JAR.",
+          "notes": "- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. MCA was tested on earlier Minecraft versions.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "26.4",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/135d8e32d028ac086f8486b0977c4b986519e3d35eb8c83f1e3ccc6227a70272.jar",
+          "filename": "bloodlines-fabric-9.0.0-mc26.4.jar",
+          "title": "Bloodlines 9.0.0 - Fabric 26.4",
+          "description": "Borrowed Names for Minecraft Java 26.4. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with Fabric Loader 0.20.1 with Fabric API 0.169.3+26.4 and Java 25. Install the same build on every client and the server. Keep only one Bloodlines JAR. Fabric API is required.",
+          "notes": "- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. MCA was tested on earlier Minecraft versions.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "26.4",
+          "loader": "Forge",
+          "channel": "Release",
+          "url": "media/1adb608d5873c5548f6dd070b0c63f325a00b9dcdd3ec1e7d3da2a70540c977f.jar",
+          "filename": "bloodlines-forge-9.0.0-mc26.4.jar",
+          "title": "Bloodlines 9.0.0 - Forge 26.4",
+          "description": "Borrowed Names for Minecraft Java 26.4. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with Forge 67.0.8 and Java 25. Install the same build on every client and the server. Keep only one Bloodlines JAR.",
+          "notes": "- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. MCA was tested on earlier Minecraft versions.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/1f51a11928d718038eb1a1bac5e52296345a70f94b814c86853adc10477b388b.jar",
+          "filename": "bloodlines-9.0.0.jar",
+          "title": "Bloodlines 9.0.0 - NeoForge 26.3",
+          "description": "Borrowed Names for Minecraft Java 26.3. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with NeoForge 26.3.0.97 and Java 25. Install the same build on every client and the server. Keep only one Bloodlines JAR. Optional compatibility tested with MCA Reborn 8.2.1 and 8.2.3.",
+          "notes": "- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. Finish its character creator before picking a bloodline.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "1.21.1",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/8acffd4379ab5f3b9520f56195d1c2953a53f34b3aef8e2e3c34ec4f3264b490.jar",
+          "filename": "bloodlines-9.0.0+1.21.1.jar",
+          "title": "Bloodlines 9.0.0 - NeoForge 1.21.1",
+          "description": "Borrowed Names for Minecraft Java 1.21.1. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with NeoForge 21.1.268 and Java 21. Install the same build on every client and the server. Keep only one Bloodlines JAR. Optional compatibility tested with MCA Reborn 7.8.8.",
+          "notes": "- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. Finish its character creator before picking a bloodline.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "1.20.1",
+          "loader": "Forge",
+          "channel": "Release",
+          "url": "media/1f76b7c7b63b1cd30a798a59b86ff260cafb9752846712ab917d1452610b2d97.jar",
+          "filename": "bloodlines-forge-9.0.0-mc1.20.1.jar",
+          "title": "Bloodlines 9.0.0 - Forge 1.20.1",
+          "description": "Borrowed Names for Minecraft Java 1.20.1. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with Forge 47.4.20 and Java 17. Install the same build on every client and the server. Keep only one Bloodlines JAR. Optional compatibility tested with MCA Reborn 7.7.7.",
+          "notes": "- First Minecraft 1.20.1 release for Forge. Includes 37 starting bloodlines, 5 ascensions, 126 mastery techniques, the editor and controller support.\n- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. Finish its character creator before picking a bloodline.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "1.20.1",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/acf242e8e7809d8f9ef01c36b919253742477940baa44d8f73207c4d1ca6a3d9.jar",
+          "filename": "bloodlines-fabric-9.0.0-mc1.20.1.jar",
+          "title": "Bloodlines 9.0.0 - Fabric 1.20.1",
+          "description": "Borrowed Names for Minecraft Java 1.20.1. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with Fabric Loader 0.20.1 with Fabric API 0.92.13+1.20.1 and Java 17. Install the same build on every client and the server. Keep only one Bloodlines JAR. Optional compatibility tested with MCA Reborn 7.7.7. Fabric API is required.",
+          "notes": "- First Minecraft 1.20.1 release for Fabric. Includes 37 starting bloodlines, 5 ascensions, 126 mastery techniques, the editor and controller support.\n- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. Finish its character creator before picking a bloodline.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "1.20.1",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/35aadea742554ca5bfeabb74cc86efe382903d68c59feb6f80c2db9aa83b9ff0.jar",
+          "filename": "bloodlines-neoforge-9.0.0-mc1.20.1.jar",
+          "title": "Bloodlines 9.0.0 - NeoForge 1.20.1",
+          "description": "Borrowed Names for Minecraft Java 1.20.1. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with NeoForge 47.1.106 and Java 17. Install the same build on every client and the server. Keep only one Bloodlines JAR. Optional compatibility tested with MCA Reborn 7.7.7.",
+          "notes": "- First Minecraft 1.20.1 release for NeoForge. Includes 37 starting bloodlines, 5 ascensions, 126 mastery techniques, the editor and controller support.\n- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. Finish its character creator before picking a bloodline.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
+        },
         {
           "version": "8.0.0",
           "minecraft": "26.3",
@@ -101,52 +189,80 @@
       ],
       "screenshots": [
         {
+          "image": "media/2e10da726b0ed90a3742d78ea7136422bf4ecff89715b5ee01b52df1cb184284.png",
+          "caption": "Stormcaller in the bloodline chooser. Turn the model and preview its abilities before you decide."
+        },
+        {
+          "image": "media/e6650264ebbe9925cae86a2f90f1055445fd1fee7864aad9aeb6dc15dc7e18ac.png",
+          "caption": "Cycle Difficulty past Hard to start a Bloodlines world."
+        },
+        {
+          "image": "media/09abc4a7bffbd3af1a66f77503159120e202492f09f6ff3a3259ca9d8b40a9a1.png",
+          "caption": "The ferryman’s daughter asks you to choose how you will protect the crossing."
+        },
+        {
+          "image": "media/706ebc914ada64c014e3fbf6e856ba2b6fe2a1193789a0bd5d3bd7aad580d9a9.png",
+          "caption": "Shrunk standing on the woodland platform in the Minecraft 1.20.1 chooser."
+        },
+        {
+          "image": "media/6e3bce40a56a42b6198784a415e41da7ff986857c6574d154a6a34b2d08e1549.png",
+          "caption": "Shrunk at one sixteenth of the usual height, with a matching shadow and camera."
+        },
+        {
+          "image": "media/d567eedaf79140c2ac0b7dc1d046dfeec4a02a573e02f36b62a0a79568a50362.png",
+          "caption": "Previewing a Werewolf in the mountain scene."
+        },
+        {
+          "image": "media/1ad42a48f9d70543347e98faef55c76b6a7d06bc52b4837666daacba64f4ac61.png",
+          "caption": "The wolf form in third person on Minecraft 1.20.1."
+        },
+        {
           "image": "media/f10bb16eb81b64bf2c9ee8bb7887fa3aa91e6c356c48aa259a9f142fe6fb7b56.png",
-          "caption": ""
+          "caption": "Three slimes in a cherry grove."
         },
         {
           "image": "media/0839c00f3a1b14af6692c3de2131a6f12593ce764e376acc4fab259bcd369613.png",
-          "caption": ""
+          "caption": "A Delver’s headlamp lighting an underground vein."
         },
         {
           "image": "media/93b658f34f93a3dbea97e0d90383c283e4b38e5c96ab4c14c6876822a1692177.png",
-          "caption": ""
+          "caption": "Editing a custom bloodline in Lua."
         },
         {
           "image": "media/888888fd22aedb0c831e84e9b4b0e30fc07448999af250bde2fa7769dd84a953.png",
-          "caption": ""
+          "caption": "Building traits and abilities in the visual editor."
         },
         {
           "image": "media/3b048d1d46da417d0bab4612c92f6eaacf4d0911b16885b313308a2e9a29d48e.png",
-          "caption": ""
+          "caption": "A Merling explores a coral reef."
         },
         {
           "image": "media/e283bf6d540dbfe6baab6eb5626426e10912a9925d1328ab1e4f1d35a21f2867.png",
-          "caption": ""
+          "caption": "A Kitsune in fox form."
         },
         {
           "image": "media/7d7e4d1d156e54cb88f4c268626afd372d0dca32df17f1a513413b1606b33327.png",
-          "caption": ""
+          "caption": "A spell takes shape in the grove."
         },
         {
           "image": "media/b70524b0323fbd19c133ad4e7a4385210dce792d0f4acc2069a8e15de9e569f8.png",
-          "caption": ""
+          "caption": "Calling down lightning at sunset."
         },
         {
           "image": "media/29f29a9bf649d031223717766e3f5f0b54ea90fa1c55c5adc710522fab85f884.png",
-          "caption": ""
+          "caption": "A figure in the last light of day."
         },
         {
           "image": "media/f7c0ee9df770dcbe6efff7d47b1c1cd05eb4a2e9eb533a05ca9261cee79f74e4.png",
-          "caption": ""
+          "caption": "A fiery ritual on the mountain."
         },
         {
           "image": "media/26d3e3cfc858ae6adfe4e1d140dc783d2843a13f00a214e048a3bdafd97a6cf6.png",
-          "caption": ""
+          "caption": "Choosing a path after the End."
         },
         {
           "image": "media/376b07c464a2c4612633b65f1f9b33bfb4ded900093b3d442112d6fbe2c15349.png",
-          "caption": ""
+          "caption": "The Avian bloodline and its abilities."
         }
       ]
     }

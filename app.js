@@ -23,12 +23,13 @@ $('#year').textContent = new Date().getFullYear()
 $$('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 20))
 function theme(light) {
   document.documentElement.classList.toggle('light', light)
-  $('meta[name="theme-color"]').content = light ? '#fffdf7' : '#181825'
+  $('meta[name="theme-color"]').content = light ? '#ffffff' : '#10192e'
   paintScene()
+  $('#theme').innerHTML = icon(light ? 'moon' : 'sun',21)
   $('#theme').ariaLabel = $('#theme').title = `Switch to ${light ? 'dark' : 'light'} mode`
   try { localStorage.setItem('wm-theme', light ? 'light' : 'dark') } catch {}
 }
-try { theme(localStorage.getItem('wm-theme') === 'light') } catch { theme(false) }
+try { theme(localStorage.getItem('wm-theme') !== 'dark') } catch { theme(true) }
 $('#theme').onclick = () => theme(!document.documentElement.classList.contains('light'))
 function menu(open) {
   $('#menu').setAttribute('aria-expanded', open)
@@ -70,21 +71,38 @@ const grass = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16
 const chest = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 20 20" shape-rendering="crispEdges"><path fill="#251d31" d="M1 3h18v15H1z"/><path fill="#985033" d="M2 4h16v5H2zm0 6h16v7H2z"/><path fill="#d98936" d="M2 4h15v4H2zm0 6h15v6H2z"/><path fill="#ffc757" d="M2 4h15v1H2zm0 1h2v3H2zm0 5h2v6H2zm4 0h9v1H6z"/><path fill="#49313f" d="M8 7h4v6H8z"/><path fill="#ccccda" d="M9 8h2v4H9z"/><path fill="white" d="M9 8h2v2H9z"/></svg>'
 const scene = '<canvas class="panorama" aria-hidden="true"></canvas>'
 let expanded = false
+let viewMode = 'grid'
+try { if (localStorage.getItem('wm-view') === 'list') viewMode = 'list' } catch {}
+function setView(mode) {
+  viewMode = mode
+  $('#results').classList.toggle('rows', mode === 'list')
+  $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === mode))
+  try { localStorage.setItem('wm-view', mode) } catch {}
+}
 function home() {
   const files = mods.flatMap(m => m.files)
+  const featured = mods.find(m=>m.id==='bloodlines' && m.files.length) || mods.find(m=>m.files.length)
   main.innerHTML = `
-    <section class="hero">${scene}
+    <section class="hero">
       <div class="wrap">
         <h1>Whimsy <span>Mods</span></h1>
-        <p>Mods for Minecraft Java Edition</p>
+        <p>My mods for Minecraft Java Edition.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#mods">${icon('box',19)} Browse mods</a>
+          ${featured ? `<a class="btn" href="#mod/${featured.id}/files">${icon('download',18)} ${esc(featured.name)} ${esc(featured.files[0].version)}</a>`:''}
+        </div>
       </div>
     </section>
     ${mods.length ? `<section class="wrap collection" id="mods" aria-labelledby="collection-title">
       <div class="head">
-        <h2 id="collection-title">${chest} My mods</h2>
+        <h2 id="collection-title">${chest} My mods <span class="mod-count">${mods.length}</span></h2>
         <div class="filters">
           <label class="search">${icon('search',17)}<input id="search" type="search" placeholder="Search mods" aria-label="Search mods" value="${esc(filters.search)}"><kbd aria-hidden="true">/</kbd></label>
           <button class="btn filter-toggle" aria-label="Filters" aria-controls="refine" aria-expanded="${expanded}">${icon('sliders-horizontal',17)}<span>Filters</span><b hidden></b></button>
+          <div class="view-switch" role="group" aria-label="View">
+            <button data-view="grid" aria-label="Grid view" title="Grid view">${icon('layout-grid',18)}</button>
+            <button data-view="list" aria-label="List view" title="List view"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg></button>
+          </div>
         </div>
       </div>
       <div id="refine" class="filter-row" ${expanded?'':'hidden'}>
@@ -102,6 +120,8 @@ function home() {
     </section>`}`
   paintScene()
   if (mods.length) {
+    setView(viewMode)
+    $$('[data-view]').forEach(button=>button.onclick=()=>setView(button.dataset.view))
     $('.filter-toggle').onclick = () => {
       expanded=!expanded
       $('#refine').hidden=!expanded
@@ -132,16 +152,22 @@ function renderCards() {
   const count = [version,loader,sort].filter(Boolean).length
   $('.filter-toggle b').hidden = !count
   $('.filter-toggle b').textContent = count
+  $('.mod-count').textContent = results.length
   $('.count').textContent = results.length+' matching '+(results.length===1?'mod':'mods')
   $('#results').innerHTML = results.map(m => {
     const files = m.files.filter(f=>(!loader||f.loader===loader)&&(!version||f.minecraft===version))
     const supported = loaders(files)
     const mc = versions(files)
     const root = '#mod/'+m.id
-    return `<a class="mod-card" href="${root}" aria-label="${esc(m.name)}" aria-describedby="summary-${m.id}">
+    const params = new URLSearchParams()
+    if (version) params.set('mc',version)
+    if (loader) params.set('loader',loader)
+    const href = params.size ? root + '/files?' + params : root
+    return `<a class="mod-card" href="${esc(href)}" aria-label="${esc(m.name)}" aria-describedby="summary-${m.id}">
       ${banner(m)}
       <div class="card-body">
         ${preview && !m.published ? '<span class="draft-label">Draft</span>' : ''}
+        <div class="edition"><strong>${esc(m.name)}</strong>${files[0]?`<span>v${esc(files[0].version)}</span>`:''}</div>
         <p class="summary" id="summary-${m.id}">${esc(m.summary)}</p>
         <div class="card-foot">
           <div class="compat">
@@ -161,7 +187,7 @@ function renderCards() {
 function about() {
   main.innerHTML = `<section class="wrap about">
     <div class="about-art">${scene}<img src="assets/brand.svg" width="120" height="120" alt=""></div>
-    <h1>Hi, I’m Whimsy!</h1>
+    <h1>Hi, I’m Steven!</h1>
     <p>I make mods for Minecraft Java Edition. You can find my releases here, including older versions if you’re playing on a world you haven’t updated yet.</p>
     <div class="about-links"><a class="btn primary" href="#mods">${icon('box',18)} My mods</a>
       <a class="btn" href="https://github.com/whimsyman" ${ext}>${icon('github',18)} GitHub ${icon('arrow-up-right',16)}</a></div>
@@ -173,33 +199,76 @@ function download(file, mod, content, css = 'btn') {
   if (!file.url) return `<span class="${css} sample" title="Example release">${content}</span>`
   const jar = /^media\/[a-f0-9]{64}\.jar$/.test(file.url)
   if (!jar && !/^https:\/\//i.test(file.url)) return ''
-  const filename = [mod.id, file.version, file.loader, file.minecraft].join('-').replace(/[^a-z0-9._-]/gi,'_')+'.jar'
+  const filename = /^[a-z0-9][\w.+-]{0,159}\.jar$/i.test(file.filename || '') ? file.filename : [mod.id, file.version, file.loader, file.minecraft].join('-').replace(/[^a-z0-9._-]/gi,'_')+'.jar'
   return `<a href="${esc(file.url)}" ${jar ? `download="${filename}"` : ext} aria-label="Download ${esc(mod.name)} ${esc(file.version)} for ${esc(file.loader)} ${esc(file.minecraft)}" class="${css}">${content}</a>`
 }
 function platforms(mod) {
-  const links = [['modrinth','Modrinth'],['curseforge','CurseForge'],['github','GitHub'],['website','Website']]
+  const links = [['curseforge','CurseForge'],['modrinth','Modrinth'],['github','GitHub'],['website','Website']]
     .filter(([key]) => /^https:\/\//i.test(mod.links[key] || ''))
   if (!links.length) return ''
   return `<section class="panel side"><h2 class="section-title">${icon('link')} Links</h2><div class="platforms">`+
     links.map(([key,name]) => `<a href="${esc(mod.links[key])}" ${ext} class="platform ${key}">${icon(key==='website'?'globe':key)} ${name}${icon('arrow-up-right',17)}</a>`).join('')+'</div></section>'
 }
 function sidebar(m) {
-  const groups = loaders(m.files)
-  return `<aside>${m.files.length ? `<section class="panel side"><h2 class="section-title">${icon('download')} Downloads</h2>
-    <div class="side-tabs" ${groups.length===1?'hidden':''}>${groups.map(loader => `<button type="button" data-loader="${esc(loader)}">${esc(loader)}</button>`).join('')}</div>
-    <div id="quick-files"></div>
-    <a class="btn" href="#mod/${m.id}/files">View all files ${icon('arrow-right',17)}</a>
-  </section>`:platforms(m)?'':`<section class="panel side"><h2 class="section-title">${icon('download')} Downloads</h2><p class="muted">No releases yet.</p></section>`}
+  return `<aside>${m.files.length ? `<section class="panel side finder">
+      <h2 class="section-title">${icon('download')} Download</h2>
+      <label for="quick-version">Minecraft version</label>
+      <select class="quick-select" id="quick-version">${versions(m.files).map(v => `<option>${esc(v)}</option>`).join('')}</select>
+      <div class="loader-label" id="choose-loader">Mod loader</div>
+      <div class="side-tabs" role="group" aria-labelledby="choose-loader"></div>
+      <div aria-live="polite" id="quick-files"></div>
+      <a class="inline-link" href="#mod/${m.id}/files">All files (${m.files.length}) ${icon('arrow-right',16)}</a>
+    </section>`:platforms(m)?'':`<section class="panel side"><h2 class="section-title">${icon('download')} Download</h2><p class="muted">No releases yet.</p></section>`}
   ${platforms(m)}</aside>`
 }
-function quickDownloads(m, loader) {
-  const files = m.files.filter(f => f.loader === loader)
-  $$('[data-loader]').forEach(b => b.setAttribute('aria-pressed', b.dataset.loader === loader))
-  $('#quick-files').innerHTML = versions(files).slice(0,4).map(mc => {
-    const f = files.find(f => f.minecraft === mc)
-    return download(f, m, `<span>Minecraft ${esc(mc)}<small>${esc(loader)} · ${esc(f.version)} · ${esc(f.channel)}</small></span>${f.url ? icon('download',18) : ''}`, 'aside-row')
-  }).join('')
+
+function quickDownloads(m, preferred) {
+  const mc = $('#quick-version').value
+  const compatible = m.files.filter(f => f.minecraft === mc)
+  const choices = loaders(compatible)
+  const loader = choices.includes(preferred) ? preferred : choices[0]
+  const file = compatible.find(f => f.loader === loader)
+  const tabs = $('.side-tabs')
+  tabs.innerHTML = choices.map(value => `<button type="button" data-loader="${esc(value)}" aria-pressed="${value===loader}">${esc(value)}</button>`).join('')
+  for (const b of tabs.children) b.onclick = () => {
+    quickDownloads(m,b.dataset.loader)
+    $$('[data-loader]').find(el => el.dataset.loader === b.dataset.loader)?.focus({preventScroll:true})
+  }
+  if (!file) return
+  const url = '#mod/'+m.id+'/files?' + new URLSearchParams({mc,loader})
+  const needsAPI = loader === 'Fabric' && m.id === 'bloodlines'
+  $('#quick-files').innerHTML = `
+    <div class="file-selected">${esc(file.version)} <span class="chip ${esc(file.channel)}">${esc(file.channel)}</span></div>
+    ${download(file, m, file.url ? icon('download',18)+' Download for '+esc(loader) : 'Preview', 'btn primary get-file')}
+    ${needsAPI ? `<p class="requirement">Requires <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api" ${ext}>Fabric API</a>.</p>`:''}
+    <a class="inline-link version-notes" href="${esc(url)}">Files and changes for ${esc(mc)} ${icon('chevron-right',15)}</a>`
+  $('#quick-version').onchange = () => quickDownloads(m,loader)
 }
+
+function feedback(m) {
+  const cf = m.links.curseforge && URL.parse(m.links.curseforge)
+  const cfLink = cf && /^(www\.)?curseforge\.com$/.test(cf.hostname) && /^\/minecraft\/mc-mods\/[a-z0-9-]+\/?$/i.test(cf.pathname)
+    ? cf.origin + cf.pathname.replace(/\/$/,'') + '/comments' : ''
+  const issue = m.links.github && URL.parse(m.links.github)
+  const issues = issue && issue.hostname === 'github.com' && /^\/[\w.-]+\/[\w.-]+\/?$/.test(issue.pathname)
+    ? issue.origin+issue.pathname.replace(/\/$/,'')+'/issues' : ''
+  return `<section class="panel block support">
+    <h2 class="section-title">${icon('circle-question-mark')} Feedback and help</h2>
+    <p>What happened in your world? For a bug, include your Minecraft version, loader, ${esc(m.name)} version and the steps that led to it.</p>
+    <div class="help-actions">
+    ${cfLink ? `<a class="btn primary" href="${esc(cfLink)}" ${ext}>${icon('curseforge',18)} CurseForge comments ${icon('arrow-up-right',15)}</a>`:''}
+    ${issues ? `<a class="btn" href="${esc(issues)}" ${ext}>${icon('github',18)} GitHub issues</a>`:''}
+    ${m.links.modrinth ? `<a class="btn" href="${esc(m.links.modrinth)}" ${ext}>${icon('modrinth',18)} Modrinth project</a>`:''}
+    </div>
+    <p class="safety">Public comments can be read by anyone. Leave out personal details, private server addresses, access tokens and full crash logs.</p>
+    ${m.id === 'bloodlines' ? `<h3>Before you report a problem</h3>
+      <details><summary>How do I start the story?</summary><p>In Create New World, cycle Difficulty past Hard to Bloodlines. Choose a bloodline, then open the journal from your sheet or type <code>/bloodline story</code>.</p></details>
+      <details><summary>Where do I install Bloodlines?</summary><p>Match Minecraft and the loader on both sides. Put one matching Bloodlines JAR in the mods folder on the client and server. Fabric also needs Fabric API.</p></details>
+      <details><summary>How do I play with MCA Reborn?</summary><p>Use matching versions for your loader. Complete the MCA character creator first. The bloodline chooser opens after you finish.</p></details>
+      <details><summary>What does the feedback setting share?</summary><p>It only shows discussion links. No reports are sent automatically. To hide the links, open Bloodlines settings and select Feedback.</p></details>`:''}
+    </section>`
+}
+
 function screenshot(shot, i) {
   return `<button type="button" class="shot" data-shot="${i}" aria-label="Enlarge ${esc(shot.caption||'screenshot '+(i+1))}">
     <img src="${esc(shot.image)}" alt="${esc(shot.caption)}" loading="lazy"><span>${icon('zoom-in')}</span></button>`
@@ -236,48 +305,70 @@ function viewShot(m, index) {
 }
 function overview(m) {
   return `<section class="panel block"><h2 class="section-title">${icon('book-open')} Description</h2>
-    <div class="prose">${(m.description || m.summary).split(/\n\s*\n/).map(p=>'<p class="description">'+esc(p)+'</p>').join('')}</div></section>
+    ${m.files[0] ? `<a class="update-link" href="#mod/${m.id}/files">${icon('file-text',17)} What's new in ${esc(m.files[0].version)} ${icon('arrow-right',15)}</a>`:''}
+    <div class="prose">${(m.description || m.summary).split(/\n\s*\n/).map(p=>p.startsWith('## ') && p.includes('\n')
+        ? '<h3>'+esc(p.slice(3,p.indexOf('\n')))+'</h3><p class="description">'+esc(p.slice(p.indexOf('\n')+1))+'</p>'
+        : '<p class="description">'+esc(p)+'</p>').join('')}</div></section>
     ${m.screenshots.length ? `<section class="panel block"><div class="strip">${m.screenshots.slice(0,3).map(screenshot).join('')}</div><a href="#mod/${m.id}/screenshots" class="inline-link">View screenshots (${m.screenshots.length}) ${icon('arrow-right',17)}</a></section>` : ''}`
 }
 function filesTab(m) {
   return `<section class="panel block"><h2 class="section-title">${icon('files')} Files</h2>
     ${m.files.length ? `<div class="filter-row">${select('mc','Minecraft version','box','All versions',versions(m.files))}
-      ${select('platform','Mod loader','layers','All loaders',loaders(m.files))}</div><div id="releases"></div>`:
+      ${select('platform','Mod loader','layers','All loaders',loaders(m.files))}</div><p class="matching" aria-live="polite"></p><div id="releases"></div>`:
       '<p class="muted">No files yet.</p>'}</section>`
 }
 function renderFiles(m) {
   const ver = $('#mc').value, loader = $('#platform').value
-  $('#releases').innerHTML = m.files.filter(f => (!ver || f.minecraft===ver) && (!loader || f.loader===loader)).map(f =>
+  const matches = m.files.filter(f => (!ver || f.minecraft===ver) && (!loader || f.loader===loader))
+  $('.matching').textContent = matches.length + (matches.length === 1 ? ' matching release' : ' matching releases')
+  $('#releases').innerHTML = matches.map((f,i) =>
     `<div class="release"><div class="release-info">
-      <div class="file-heading"><strong>${esc(m.name)} ${esc(f.version)}</strong><span class="chip ${esc(f.channel)}">${esc(f.channel)}</span></div>
+      <div class="file-heading"><strong>${esc(f.title || (m.name+' '+f.version))}</strong><span class="chip ${esc(f.channel)}">${esc(f.channel)}</span></div>
       <p class="meta">${grass} Minecraft ${esc(f.minecraft)} ${icon('layers',15)} ${esc(f.loader)}</p>
-      ${f.notes ? `<details><summary>Release notes</summary><p class="description">${esc(f.notes)}</p></details>`:''}
+      ${f.description ? `<p class="release-desc">${esc(f.description)}</p>`:''}
+      ${f.notes ? `<details ${i===0?'open':''}><summary>Changelog</summary><p class="description">${esc(f.notes)}</p></details>`:''}
+      ${/^media\/[a-f0-9]{64}\.jar$/.test(f.url) ? `<details class="checksum"><summary>SHA-256</summary><code>${esc(f.url.slice(6,-4))}</code></details>`:''}
     </div>${download(f,m, f.url ? icon('download',17)+' Download' : 'Preview')}</div>`
   ).join('') || '<p class="muted">No files for this combination. Try another version or loader.</p>'
 }
-function detail(m, tab) {
+function detail(m, route) {
+  let [tab,query] = route.split('?')
+  const selection = new URLSearchParams(query || '')
   const root = '#mod/'+m.id
   const accent = /^#[0-9a-f]{6}$/i.test(m.color) ? m.color : '#b8a3ff'
-  const tabs = [['','book-open','Overview'],['files','files','Files'],['screenshots','images','Screenshots']]
+  const tabs = [['','book-open','Overview'],['files','files','Files'],['screenshots','images','Screenshots'],['feedback','circle-question-mark','Feedback']]
   if (!tabs.some(([key])=>key===tab)) tab=''
-  main.innerHTML = `<article class="wrap detail" style="--mod:${accent}">
+  main.innerHTML = `<article class="wrap detail" data-panel="${esc(tab||'overview')}" style="--mod:${accent}">
     <div class="page-nav"><a href="#mods">${icon('arrow-left',17)} All mods</a>${icon('chevron-right',15)} ${esc(m.name)}</div>
     <h1 class="sr">${esc(m.name)} by Whimsy</h1>
     ${banner(m,'detail')}
     <nav aria-label="Mod details" class="tabs">${tabs.map(([key,glyph,label]) =>
       `<a href="${root}${key?'/'+key:''}" ${key===tab?'aria-current="page"':''}>${icon(glyph,18)}${label}</a>`).join('')}</nav>
     ${demo ? '<p class="demo">Example mod · Preview only. Downloads are unavailable.</p>' : ''}
-    <div class="columns"><div class="primary-column">${tab==='files'?filesTab(m):tab==='screenshots'?gallery(m):overview(m)}</div>
+    <div class="columns"><div class="primary-column">${tab==='files'?filesTab(m):tab==='screenshots'?gallery(m):tab==='feedback'?feedback(m):overview(m)}</div>
       ${tab==='files'?`<aside>${platforms(m)}<section class="panel side"><h2 class="section-title">Release types</h2>
         <p class="key"><span class="chip Release">Release</span> Stable version</p><p class="key"><span class="chip Beta">Beta</span> In testing</p><p class="key"><span class="chip Alpha">Alpha</span> Early build</p></section></aside>` : sidebar(m)}
     </div></article>`
   if ($('#releases')) {
-    for(const id of ['mc','platform']) bindSelect(id, () => renderFiles(m))
+    for (const [id,key] of [['mc','mc'],['platform','loader']]) {
+      const control = $('#'+id)
+      if (selection.get(key) && Array.from(control.options).some(o=>o.value === selection.get(key))) {
+        control.value = selection.get(key)
+        control.parentElement.querySelector('span').textContent = control.value
+      }
+      bindSelect(id, () => {
+        const query = new URLSearchParams()
+        if ($('#mc').value) query.set('mc',$('#mc').value)
+        if ($('#platform').value) query.set('loader',$('#platform').value)
+        history.replaceState(null,'',root+'/files'+(query.size?'?'+query:''))
+        renderFiles(m)
+      })
+    }
     renderFiles(m)
   }
   if ($('#quick-files')) {
-    $$('[data-loader]').forEach(b => b.onclick = () => quickDownloads(m,b.dataset.loader))
-    quickDownloads(m, loaders(m.files)[0])
+    $('#quick-version').value = m.files[0].minecraft
+    quickDownloads(m, m.files[0].loader)
   }
   $$('[data-shot]').forEach(b => b.onclick = () => viewShot(m,Number(b.dataset.shot)))
 }
