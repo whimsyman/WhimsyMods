@@ -195,7 +195,7 @@
       "id": "bloodlines",
       "name": "Bloodlines",
       "summary": "Pick from 37 bloodlines, master new powers and discover five ascensions. Follow a family across three dimensions in Borrowed Names, or write your own story.",
-      "description": "Mara ferries families across the river. One winter, her brother disappears. A piece of paper in your pocket starts to fill with handwriting you recognize as your own.\n\n## Borrowed Names\nCycle Difficulty past Hard to Bloodlines when you create a world. You’ll play with Normal combat and a 14-chapter story. Your bloodline determines the first memory you recover. Guard the families with provisions or draw their pursuers away. The route you take changes the clues you’ll need later.\n\nRead the journal from your character sheet with B or type /bloodline story. Collect paper and a torch to start. Your progress belongs to you, even in a shared world. Travel through the Nether and the End, then decide what becomes of the family ledger. Other difficulty choices keep the usual open-ended game.\n\n## Who will you become?\nStart underground as a Delver and follow ore by headlamp. Learn to survive on land as a Merling. Slip through tiny openings as Shrunk, stalk the night as a Werewolf or call down lightning as a Stormcaller. There are 37 starting bloodlines, five ascensions and 126 mastery techniques.\n\n## Play your way\nTry the outfits and animations in the chooser. Press R and G for powers, Z, X and V for unlocked techniques, or B for your sheet. On a controller, open the sheet with D-pad up and use LB and RB for powers. Reduced motion and HUD placement are in Settings.\n\nPress K to build your own bloodline with visual blocks or Lua. Friends can use your custom bloodlines when they join your world.\n\n## Install\nChoose your Minecraft version, then the matching loader. Put one Bloodlines JAR in your mods folder. Use the same build on the server and every client. Fabric also needs Fabric API. LuaJ is included. Back up existing worlds before upgrading.\n\nMinecraft 1.20.1 uses Java 17. Minecraft 1.21.1 uses Java 21. Minecraft 26.3 and 26.4 use Java 25. Each file lists its tested loader version.\n\n## Playing with MCA Reborn\nFinish creating your MCA character first. The bloodline chooser will follow. We tested MCA Reborn 7.7.7 on all three 1.20.1 builds, 7.8.8 on 1.21.1, and 8.2.1 and 8.2.3 on 26.3. MCA compatibility on 26.4 remains unverified.",
+      "description": "Mara ferries families across the river. One winter, her brother disappears. A piece of paper in your pocket starts to fill with handwriting you recognize as your own.\n\n## Borrowed Names\nCycle Difficulty past Hard to Bloodlines when you create a world. You’ll play with Normal combat and a 14-chapter story. Your bloodline determines the first memory you recover. Guard the families with provisions or draw their pursuers away. The route you take changes the clues you’ll need later.\n\nRead the journal from your character sheet with B or type /bloodline story. Collect paper and a torch to start. Your progress belongs to you, even in a shared world. Travel through the Nether and the End, then decide what becomes of the family ledger. Other difficulty choices keep the usual open-ended game.\n\n## Who will you become?\nStart underground as a Delver and follow ore by headlamp. Learn to survive on land as a Merling. Slip through tiny openings as Shrunk, stalk the night as a Werewolf or call down lightning as a Stormcaller. There are 37 starting bloodlines, five ascensions and 126 mastery techniques.\n\n## Play your way\nTry the outfits and animations in the chooser. Press R and G for powers, Z, X and V for unlocked techniques, or B for your sheet. On a controller, open the sheet with D-pad up and use LB and RB for powers. Reduced motion and HUD placement are in Settings.\n\nPress K to build your own bloodline with visual blocks or Lua. Friends can use your custom bloodlines when they join your world.\n\n## Install\nChoose your Minecraft version, then the matching loader. Put one Bloodlines JAR in your mods folder. Use the same build on the server and every client. Fabric also needs Fabric API. LuaJ is included. Back up existing worlds before upgrading.\n\nMinecraft 1.20.1 uses Java 17. Minecraft 1.21.1 uses Java 21. Minecraft 26.3, 26.4 and 26.4.1 use Java 25. Use a 26.4.1 JAR for the latest patch. Back up your world and replace the old file on every client and the server. Each file lists its tested loader version.\n\n## Playing with MCA Reborn\nFinish creating your MCA character first. The bloodline chooser will follow. We tested MCA Reborn 7.7.7 on all three 1.20.1 builds, 7.8.8 on 1.21.1, and 8.2.1 and 8.2.3 on 26.3. MCA compatibility on 26.4 and 26.4.1 remains unverified.",
       "color": "#f94848",
       "image": "media/d144130122f2854b4027e69548e8d2d02d3c87e6847d6580eb380feea1e07383.png",
       "category": "Magic",
@@ -206,6 +206,39 @@
         "website": ""
       },
       "files": [
+        {
+          "version": "9.0.0",
+          "minecraft": "26.4.1",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/48dbd8bc90278f42ccca95df7eb1056c37ce1f507c812b7388eab17c68febbc2.jar",
+          "filename": "bloodlines-9.0.0+26.4.1.jar",
+          "title": "Bloodlines 9.0.0 - NeoForge 26.4.1",
+          "description": "Borrowed Names for Minecraft Java 26.4.1. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with NeoForge 26.4.1.7-beta and Java 25. Install the same build on every client and the server. Keep only one Bloodlines JAR.",
+          "notes": "- Added Minecraft 26.4.1 support for NeoForge. Replace the 26.4 JAR on both client and server. Use NeoForge 26.4.1.7-beta and Java 25.\n- Includes Borrowed Names, all 37 starting bloodlines, five ascensions and 126 mastery techniques.\n- Choose Bloodlines in the new world Difficulty menu to start the campaign. Read your journal with B or /bloodline story.\n- Bring your existing bloodlines and progression forward. Back up your world before updating."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "26.4.1",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/f80f66694c47066b367bc469be75604abf7a7ac716a7dc27c95443c98b2c05ff.jar",
+          "filename": "bloodlines-fabric-9.0.0-mc26.4.1.jar",
+          "title": "Bloodlines 9.0.0 - Fabric 26.4.1",
+          "description": "Borrowed Names for Minecraft Java 26.4.1. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with Fabric Loader 0.20.1 with Fabric API 0.170.1+26.4.1 and Java 25. Install the same build on every client and the server. Keep only one Bloodlines JAR. Fabric API is required.",
+          "notes": "- Added Minecraft 26.4.1 support for Fabric. Replace the 26.4 JAR on both client and server. Use Fabric Loader 0.20.1 with Fabric API 0.170.1+26.4.1 and Java 25.\n- Includes Borrowed Names, all 37 starting bloodlines, five ascensions and 126 mastery techniques.\n- Choose Bloodlines in the new world Difficulty menu to start the campaign. Read your journal with B or /bloodline story.\n- Bring your existing bloodlines and progression forward. Back up your world before updating."
+        },
+        {
+          "version": "9.0.0",
+          "minecraft": "26.4.1",
+          "loader": "Forge",
+          "channel": "Release",
+          "url": "media/03111ee3f9d20eab1a54b79da6b3a79678c288c52d8ac0d873382681306c94f7.jar",
+          "filename": "bloodlines-forge-9.0.0-mc26.4.1.jar",
+          "title": "Bloodlines 9.0.0 - Forge 26.4.1",
+          "description": "Borrowed Names for Minecraft Java 26.4.1. Choose one of 37 starting bloodlines and follow a trail of stolen names from the Overworld to the End. Tested with Forge 68.0.4 and Java 25. Install the same build on every client and the server. Keep only one Bloodlines JAR.",
+          "notes": "- Added Minecraft 26.4.1 support for Forge. Replace the 26.4 JAR on both client and server. Use Forge 68.0.4 and Java 25.\n- Includes Borrowed Names, all 37 starting bloodlines, five ascensions and 126 mastery techniques.\n- Choose Bloodlines in the new world Difficulty menu to start the campaign. Read your journal with B or /bloodline story.\n- Bring your existing bloodlines and progression forward. Back up your world before updating."
+        },
         {
           "version": "9.0.0",
           "minecraft": "26.4",
