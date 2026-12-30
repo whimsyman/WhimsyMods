@@ -21,7 +21,131 @@
           "loader": "Fabric",
           "channel": "Release",
           "url": "media/c06723c0b9da04387cb9a79e0f2158be088d75e1cba34e1035a9c0d23ca20ed7.jar",
-          "notes": "Keystone 2.0 introduces side-by-side settings, a Quick Menu, a movable HUD editor and per-tool game mode rules. This version also updates placement previews, redstone probes, inventory search and waypoint tracking."
+          "filename": "keystone-2.0.0.jar",
+          "title": "Keystone 2.0.0 - Fabric 26.3",
+          "description": "Client-side tools for building, redstone, inventory search and HUD layout. Requires Java 25, Fabric Loader 0.19.5 or later and Fabric API for Minecraft 26.3. Mod Menu is optional.",
+          "notes": "Menus and shortcuts\n\n- Browse tools and edit their options side by side. The default theme uses charcoal, amber and a stone arch. Every tool has a short summary and a pixel icon, including before a world loads.\n- Search names and options across categories. Jump to matching settings, show only changed tools, or check which hotkeys overlap.\n- Star tools for the new Quick Menu. Open it with Alt + K, use 1–9 to toggle and Shift + 1–9 for settings.\n- Stage changes to item, block and entity lists. Search by namespace, select several matches and review the selection before saving.\n- Save a setup for each world and undo a preset change or reset from the browser. Imported setups get distinct names when there is a conflict.\n\nIn play\n\n- Use Run in to restrict individual tools to creative mode, survival mode, singleplayer or multiplayer.\n- Navigate the Item Selector with the mouse or keyboard and return to recent picks. Preview block orientation and measure along a single axis or across a whole area.\n- Track analogue redstone signals, pulse widths and missing samples. Tune repeaters and comparators to a chosen target.\n- Search containers by stack count, namespace and excluded words. Change sort order from the inventory, bind a spare tool key and see the current zoom level.\n- Search recent messages with .history. Follow a waypoint with .wp track and end navigation with .wp stop.\n- Move, resize and hide HUD elements in the redesigned editor. Arrange them in stacks or place them freely and undo edits. The compass, alerts and notifications share the menu palette."
+        },
+        {
+          "version": "1.3.3",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/0112aabad1a1da17a42aaaf3142f485e29d4055dedbae9c48b6210bda1d42c98.jar",
+          "filename": "keystone-1.3.3.jar",
+          "title": "Keystone 1.3.3 - Fabric 26.3",
+          "description": "Clearer overlays, more consistent themes and smoother controls.",
+          "notes": "Improves visibility with Iris shader packs, adds shadows to world labels and restores HUD status colours. Fixes zoom, Axis Snap and Danger Radar movement, plus hotkey layout and hidden HUD controls.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.3.2",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/0a911930177edd00f08b05719fd859de6163823c80e244f565d531447d2cbea1.jar",
+          "filename": "keystone-1.3.2.jar",
+          "title": "Keystone 1.3.2 - Fabric 26.3",
+          "description": "Shader support, Vulkan rendering and a Survival preset.",
+          "notes": "Use Pre-Tuned Placement for repeaters and comparators. Sign Copy remembers the last sign, and the Survival preset groups inventory, crop, durability and waypoint tools. This release removes the custom crosshair.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.3.1",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/59d06f144b8f2cda1705274be8ba64d8ea4ea576e72079fad4a603d1f5f5998b.jar",
+          "filename": "keystone-1.3.1.jar",
+          "title": "Keystone 1.3.1 - Fabric 26.3",
+          "description": "Smoother menus and a scrollable hotkey cheat sheet.",
+          "notes": "Corrects click locations in long hotkey lists and keeps held shortcuts from opening chat. Built-in presets load their own themes and animation speed applies throughout the menu.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.3.0",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/593a8f6a6c6a43851e3276b370af61eeffdfd474a1cc18d0f3e134d76183936a.jar",
+          "filename": "keystone-1.3.0.jar",
+          "title": "Keystone 1.3.0 - Fabric 26.3",
+          "description": "Placement history, crop highlights and a live pickup feed.",
+          "notes": "Adds five tools including a hotkey cheat sheet and a custom crosshair. Freecam movement follows spectator flight and redstone pulse measurements use game ticks in singleplayer.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.2.4",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/85d480b8ce9975468a461d1845bca2d250ad6f48311b2e6f3659f8ed728fe962.jar",
+          "filename": "keystone-1.2.4.jar",
+          "title": "Keystone 1.2.4 - Fabric 26.3",
+          "description": "Restores F3 combinations and item icons in the menu.",
+          "notes": "Keystone yields keyboard shortcuts to Minecraft while F3 is held. F4 alone still toggles freecam. Choose item icons or symbols in Interface settings.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.2.1",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/ef1cd913e2d2fc34c002b299de1bcfdd4ddd8196020afe2c9c2a59fca9b72e81.jar",
+          "filename": "keystone-1.2.1.jar",
+          "title": "Keystone 1.2.1 - Fabric 26.3",
+          "description": "More redstone diagnostics and tools across every category.",
+          "notes": "Measure piston pulses and circuit delays. Probe timelines compare timing with the first probe, while the HUD can show server ticks per second. Updated layouts help prevent overlapping text.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.2.0",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/8867a4bdee42e0e888a9d0b79de80e0959d281400996fe803f2335bcda9ce476.jar",
+          "filename": "keystone-1.2.jar",
+          "title": "Keystone 1.2.0 - Fabric 26.3",
+          "description": "Redstone probes, power inspection and tuning shortcuts.",
+          "notes": "Track up to eight blocks on a tick timeline and inspect neighbouring signal sources. Quick Tune adjusts components, .signal calculates container fill and .materials counts blocks in a selection.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.1.2",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/68fc90f31147b2f1d54e33d51044080a7cfb080e9cb7b6a856b1e039fe269330.jar",
+          "filename": "keystone-1.1.2.jar",
+          "title": "Keystone 1.1.2 - Fabric 26.3",
+          "description": "Fixes placement previews for pistons, repeaters and comparators.",
+          "notes": "Flexible Placement no longer leaves a ghost piston head near redstone blocks. Repeater and comparator arrows now point toward the output.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.1.1",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/3f6b8f94fed64bcd8c47f2bd492b7a794c372871d8c1e8cf66cdec16a8b9b845.jar",
+          "filename": "keystone-1.1.1.jar",
+          "title": "Keystone 1.1.1 - Fabric 26.3",
+          "description": "Reworked freecam and a configurable particle filter.",
+          "notes": "Press F4 for smooth camera flight and scroll to change speed. Optional interaction keeps the original target outlined. The filter can hide weather and debris independently of useful combat effects.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.1.0",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/b3545d14e0d228b5350176681d4d674b8b7b653c177d1aec52cfdeb582cdb2e7.jar",
+          "filename": "keystone-1.1.jar",
+          "title": "Keystone 1.1.0 - Fabric 26.3",
+          "description": "New building, redstone and survival tools.",
+          "notes": "Use a hotbar palette for random block placement, preview mirrored builds and copy exact block orientation in creative mode. Signal Trace, Piston Push Info, a damage log and sound pointers help in play.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
+        },
+        {
+          "version": "1.0.0",
+          "minecraft": "26.3",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/4cd40d2247cf1e33075993bc4ff0512ddef10f3c92cf361d5f10a49625753b1c.jar",
+          "filename": "keystone-1.0.jar",
+          "title": "Keystone 1.0.0 - Fabric 26.3",
+          "description": "The original client-side toolkit for Minecraft 26.3.",
+          "notes": "Use a radial item picker, building aids, redstone helpers and survival utilities. Configure tools and key bindings on the client.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.19.5 or newer."
         }
       ],
       "screenshots": [
@@ -171,11 +295,135 @@
           "notes": "- First Minecraft 1.20.1 release for NeoForge. Includes 37 starting bloodlines, 5 ascensions, 126 mastery techniques, the editor and controller support.\n- Choose Bloodlines in the new world Difficulty menu to start Borrowed Names. The campaign has 14 chapters, a different memory for each starting bloodline, two oaths and two endings.\n- Open the journal from your character sheet (B) or type /bloodline story. Each player keeps their own progress, even on a shared world.\n- Shrunk now has a matching shadow, camera distance and hitbox. Size changes and transformations blend smoothly. Reduced motion is available in settings.\n- Fixed the scene platforms beneath character previews. Improved posing, movement and transitions between forms.\n- Fixed a mount conflict with MCA Reborn. Finish its character creator before picking a bloodline.\n- Fixed chained mining, checks for safe movement, invalid trait values and server restrictions on the Pantheon.\n- Feedback links are optional and off by default. Bloodlines sends no automatic crash reports."
         },
         {
+          "version": "8.2.0",
+          "minecraft": "26.4",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/4f68fecfea38b49394cb0fcf39b6aee5c49159355b39c2496e047e02083dbb81.jar",
+          "filename": "bloodlines-8.2.0-26.4.jar",
+          "title": "Bloodlines 8.2.0 - NeoForge 26.4",
+          "description": "New scenery, custom sound effects and expanded trait support.",
+          "notes": "Six new menu landscapes, redrawn particles and original sounds accompany the updated Nightfall theme. Many previously inactive Lua traits now affect play, including Resilient on the Worldshaper. Review existing custom bloodlines before updating a server.\n\nBuilt for NeoForge 26.4.0.33-beta and Java 25."
+        },
+        {
+          "version": "8.2.0",
+          "minecraft": "26.4",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/12fcc459505aee5a1406a1833b468fb45c4f1224d8e7164612206ae7470c9c6b.jar",
+          "filename": "bloodlines-fabric-8.2.0-mc26.4.jar",
+          "title": "Bloodlines 8.2.0 - Fabric 26.4",
+          "description": "New scenery, custom sound effects and expanded trait support.",
+          "notes": "Six new menu landscapes, redrawn particles and original sounds accompany the updated Nightfall theme. Many previously inactive Lua traits now affect play, including Resilient on the Worldshaper. Review existing custom bloodlines before updating a server.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.20.1 or newer."
+        },
+        {
+          "version": "8.2.0",
+          "minecraft": "26.4",
+          "loader": "Forge",
+          "channel": "Release",
+          "url": "media/4fcc17d71143921d1777e6fc25c0537bfa6dcc78e76a70ddc2d997c9d7e8a32b.jar",
+          "filename": "bloodlines-forge-8.2.0-mc26.4.jar",
+          "title": "Bloodlines 8.2.0 - Forge 26.4",
+          "description": "New scenery, custom sound effects and expanded trait support.",
+          "notes": "Six new menu landscapes, redrawn particles and original sounds accompany the updated Nightfall theme. Many previously inactive Lua traits now affect play, including Resilient on the Worldshaper. Review existing custom bloodlines before updating a server.\n\nBuilt for Forge 67.0.8 and Java 25."
+        },
+        {
+          "version": "8.2.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/79c5df993d89194ad10a7d596a4626253ad4f8c37f03bbb3161b2f6240069ad0.jar",
+          "filename": "bloodlines-8.2.0.jar",
+          "title": "Bloodlines 8.2.0 - NeoForge 26.3",
+          "description": "New scenery, custom sound effects and expanded trait support.",
+          "notes": "Six new menu landscapes, redrawn particles and original sounds accompany the updated Nightfall theme. Many previously inactive Lua traits now affect play, including Resilient on the Worldshaper. Review existing custom bloodlines before updating a server.\n\nBuilt for NeoForge 26.3.0.97 and Java 25."
+        },
+        {
+          "version": "8.2.0",
+          "minecraft": "1.21.1",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/ca5e27864c3c6e3f4818522ef4c1f5b46ba919ec271622efb66c8defe15fcf73.jar",
+          "filename": "bloodlines-8.2.0-1.21.1.jar",
+          "title": "Bloodlines 8.2.0 - NeoForge 1.21.1",
+          "description": "New scenery, custom sound effects and expanded trait support.",
+          "notes": "Six new menu landscapes, redrawn particles and original sounds accompany the updated Nightfall theme. Many previously inactive Lua traits now affect play, including Resilient on the Worldshaper. Review existing custom bloodlines before updating a server.\n\nBuilt for NeoForge 21.1.268 and Java 21."
+        },
+        {
+          "version": "8.1.0",
+          "minecraft": "26.4",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/edd3e03eb6a38b381343478d51c80c0105ef586624086ea978326adb6c2264c1.jar",
+          "filename": "bloodlines-8.1.0-26.4.jar",
+          "title": "Bloodlines 8.1.0 - NeoForge 26.4",
+          "description": "Controller support, new outfits and more reliable hosted worlds.",
+          "notes": "Use a five-slot power wheel, remap controls and adjust stick response. The 42 outfits now fit slim and standard arms. Joining a hosted world starts a fresh sync of bloodlines, appearances and selection rules. Use the same build on the host and all guests.\n\nBuilt for NeoForge 26.4.0.33-beta and Java 25."
+        },
+        {
+          "version": "8.1.0",
+          "minecraft": "26.4",
+          "loader": "Fabric",
+          "channel": "Release",
+          "url": "media/ef34a298b69ec857d119aafa33481898526892d94ff5bb715ca1fb9b539c4e15.jar",
+          "filename": "bloodlines-fabric-8.1.0-mc26.4.jar",
+          "title": "Bloodlines 8.1.0 - Fabric 26.4",
+          "description": "Controller support, new outfits and more reliable hosted worlds.",
+          "notes": "Use a five-slot power wheel, remap controls and adjust stick response. The 42 outfits now fit slim and standard arms. Joining a hosted world starts a fresh sync of bloodlines, appearances and selection rules. Use the same build on the host and all guests.\n\nRequires Fabric API. Use Java 25 and Fabric Loader 0.20.1 or newer."
+        },
+        {
+          "version": "8.1.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/abf1659875d14d482db6d7d6702587368256366fdb883a54a638ba95de8ee8e4.jar",
+          "filename": "bloodlines-8.1.0.jar",
+          "title": "Bloodlines 8.1.0 - NeoForge 26.3",
+          "description": "Controller support, new outfits and more reliable hosted worlds.",
+          "notes": "Use a five-slot power wheel, remap controls and adjust stick response. The 42 outfits now fit slim and standard arms. Joining a hosted world starts a fresh sync of bloodlines, appearances and selection rules. Use the same build on the host and all guests.\n\nBuilt for NeoForge 26.3.0.97 and Java 25."
+        },
+        {
+          "version": "8.1.0",
+          "minecraft": "1.21.1",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/c78a90e711e432bb03f169be4ae008dd6970bc4e9e41904bbaef16624773bde5.jar",
+          "filename": "bloodlines-8.1.0+1.21.1.jar",
+          "title": "Bloodlines 8.1.0 - NeoForge 1.21.1",
+          "description": "Controller support, new outfits and more reliable hosted worlds.",
+          "notes": "Use a five-slot power wheel, remap controls and adjust stick response. The 42 outfits now fit slim and standard arms. Joining a hosted world starts a fresh sync of bloodlines, appearances and selection rules. Use the same build on the host and all guests.\n\nBuilt for NeoForge 21.1.268 and Java 21."
+        },
+        {
+          "version": "8.0.0",
+          "minecraft": "26.4",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/b8ced53738b9db6ad3cd8787abf2a721df08059ec72385276aaeec03ec6f9b97.jar",
+          "filename": "bloodlines-8.0.0-mc26.4.jar",
+          "title": "Bloodlines 8.0.0 - NeoForge 26.4",
+          "description": "Six new starting bloodlines and three mastery techniques for every bloodline.",
+          "notes": "Choose from 37 starting bloodlines and discover five ascended forms. Check the Mastery tab to preview techniques and use Z, X and V as you unlock them. The network protocol changed, so update all players and the server together.\n\nBuilt for NeoForge 26.4.0.33-beta and Java 25."
+        },
+        {
+          "version": "8.0.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/ad427d309972a2f19e652764e04d44de032f9eb73764cf254474da2fa26f5a4d.jar",
+          "filename": "bloodlines-8.0.0-mc26.3.jar",
+          "title": "Bloodlines 8.0.0 - NeoForge 26.3 (December 15)",
+          "description": "The December 15 build of Mastery for NeoForge 26.3.",
+          "notes": "Choose from 37 starting bloodlines and discover five ascended forms. Check the Mastery tab to preview techniques and use Z, X and V as you unlock them. The network protocol changed, so update all players and the server together.\n\nBuilt for NeoForge 26.3.0.97 and Java 25."
+        },
+        {
           "version": "8.0.0",
           "minecraft": "26.3",
           "loader": "NeoForge",
           "channel": "Release",
           "url": "media/d7ae99624294a7b652b59155b053cb44802d94c0e7b4c0303c2ed8c7fb29f791.jar",
+          "filename": "bloodlines-8.0.0-neoforge-mc26.3.jar",
+          "title": "Bloodlines 8.0.0 - NeoForge 26.3 (December 14)",
+          "description": "Original December 14 release of Mastery. A December 15 build is also available for NeoForge 26.3.",
           "notes": "- 42 bloodlines, including six entirely new ones.\n- 126 unlockable abilities, three for every bloodline.\n- 256 procedural casting animation variations with different arm movements, stances and follow-throughs.\n- 27 idle animations, nine movement styles and improved first-person animations.\n- Animated character accessories, new textures and particle effects.\n- Expanded mastery menus, ability previews and synchronized cooldowns."
         },
         {
@@ -184,85 +432,135 @@
           "loader": "NeoForge",
           "channel": "Release",
           "url": "media/390ab98d610874f71af33850172c5c438319e06c2cc2376b7dbaeb4f35c1e257.jar",
-          "notes": ""
+          "filename": "bloodlines-7.1.1-neoforge-mc26.3.jar",
+          "title": "Bloodlines 7.1.1 - NeoForge 26.3",
+          "description": "Creator and Slimeborn fixes for Minecraft 26.3. Requires NeoForge 26.3.0.97 or newer for 26.3 and Java 25.",
+          "notes": "Move individual actions inside nested loops, conditions and timers. Invalid drops preserve your work, and undo restores the selected action.\n\nSlimeborn previews now use the correct dimensions. Split summons small slimes to fight beside you for 15 seconds.\n\nRemove older Bloodlines JARs from your instance before updating."
+        },
+        {
+          "version": "7.0.1",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/ee289e9a488ec63de382701d6207672b223e6e7b598cebb871a3723e81e9da96.jar",
+          "filename": "bloodlines-7.0.1.jar",
+          "title": "Bloodlines 7.0.1 - NeoForge 26.3",
+          "description": "A new Delver headlamp and finer movement controls.",
+          "notes": "Aim the headlamp, sneak for a narrower Burrow cut and highlight nearby ore. Attacks now account for cover and several healing and damage effects were rebalanced. Update server and clients together.\n\nBuilt for NeoForge 26.3.0.97 and Java 25."
+        },
+        {
+          "version": "6.5.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/3e152f176eaef8a5bdeeb2c52b45c41bb4803476e1bfcaa6d81171b9255fc0a4.jar",
+          "filename": "bloodlines-6.5.0.jar",
+          "title": "Bloodlines 6.5.0 - NeoForge 26.3",
+          "description": "New skin markings, moving accessories and bloodline-specific poses.",
+          "notes": "Wings fold, tails move and body language changes with each bloodline. A redesigned HUD shows readiness, charges and resource costs. Lifesteal and reflected damage now resolve once per hit.\n\nBuilt for NeoForge 26.3.0.97 and Java 25."
+        },
+        {
+          "version": "6.4.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/c27dd0703064c09b6ba8ab21c137ba442fea1e52f8a168d4cde3301d124abb9b.jar",
+          "filename": "bloodlines-6.4.0.jar",
+          "title": "Bloodlines 6.4.0 - NeoForge 26.3",
+          "description": "Startup fixes, shape filters and server selection controls.",
+          "notes": "Fixes startup failures on newer NeoForge builds and systems using Turkish locale. Browse grouped shape variants, mark favourites and use the new /bloodline who command. Server owners can hide bloodlines from selection.\n\nBuilt for NeoForge 26.3.0.97 and Java 25."
+        },
+        {
+          "version": "6.3.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/8358d51731bb85181e5c838697642dc02ed45aafb0feee268147ce793d5d0807.jar",
+          "filename": "bloodlines-6.3.0.jar",
+          "title": "Bloodlines 6.3.0 - NeoForge 26.3",
+          "description": "First-person creature limbs and persistent learned shapes.",
+          "notes": "Morph hands and shadows match the creature and its size. Learned shapes survive switching bloodlines. Archer forms use their kit bows and snow golems leave snow underfoot.\n\nThis historical build predates the NeoForge configuration change. Use an older matching 26.3 installation or choose Bloodlines 6.4.0 or later for NeoForge 26.3.0.97."
+        },
+        {
+          "version": "6.2.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/2a2a638a080128117e851d6a11536f0b551bbe8c2234b5501516bab1123a2546.jar",
+          "filename": "bloodlines-6.2.0.jar",
+          "title": "Bloodlines 6.2.0 - NeoForge 26.3",
+          "description": "The Tempest ascension and new world rules.",
+          "notes": "A Stormcaller who reaches Tempest 10 and finishes the game can ascend to The Tempest. Server owners can adjust death, selection, disguises, ability access and mastery through game rules.\n\nThis historical build predates the NeoForge configuration change. Use an older matching 26.3 installation or choose Bloodlines 6.4.0 or later for NeoForge 26.3.0.97."
+        },
+        {
+          "version": "6.1.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/ecca72027b799f6ecca63c2c89196c83195214fc165064699f9d1bcff2dc7d3c.jar",
+          "filename": "bloodlines-6.1.0.jar",
+          "title": "Bloodlines 6.1.0 - NeoForge 26.3",
+          "description": "A searchable shape library and creature-specific powers.",
+          "notes": "Skinwalkers learn variants and can inspect a live preview before changing shape. Borrowed Power uses the current creature’s own ability, such as a blaze fireball or an enderman blink.\n\nThis historical build predates the NeoForge configuration change. Use an older matching 26.3 installation or choose Bloodlines 6.4.0 or later for NeoForge 26.3.0.97."
+        },
+        {
+          "version": "6.0.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/96329711fa4b50fecd2a0a56596fb0470077358dd99a2d3242471a36f99d6a39.jar",
+          "filename": "bloodlines-6.0.0.jar",
+          "title": "Bloodlines 6.0.0 - NeoForge 26.3",
+          "description": "Morph attributes and Skinwalker variants now follow the original creature.",
+          "notes": "Shape changes use the creature’s health, attack, jump and step values. Movement speeds were retuned for player control. Slimeborn movement and midair animation were revised.\n\nThis historical build predates the NeoForge configuration change. Use an older matching 26.3 installation or choose Bloodlines 6.4.0 or later for NeoForge 26.3.0.97."
+        },
+        {
+          "version": "5.0.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/c823ee50973caf220649e83be151f94b9846ac8425d8b89379bbcfafdbad3919.jar",
+          "filename": "bloodlines-5.0.0.jar",
+          "title": "Bloodlines 5.0.0 - NeoForge 26.3",
+          "description": "More options for custom abilities and visual effects.",
+          "notes": "The editor gained new particle shapes, weakness choices, combat triggers and conditions. Custom abilities can use combo stacks and cosmetic effects.\n\nThis historical build predates the NeoForge configuration change. Use an older matching 26.3 installation or choose Bloodlines 6.4.0 or later for NeoForge 26.3.0.97."
+        },
+        {
+          "version": "4.0.0",
+          "minecraft": "26.3",
+          "loader": "NeoForge",
+          "channel": "Release",
+          "url": "media/3920e96e72f21329a78119251393aadd73fcc4bcdee3a0fca347412ffdb39502.jar",
+          "filename": "bloodlines-4.0.0.jar",
+          "title": "Bloodlines 4.0.0 - NeoForge 26.3",
+          "description": "The first Bloodlines release on CurseForge.",
+          "notes": "Choose a bloodline and explore its abilities. This early release includes Lua definitions for Werewolf, Skinwalker, Stormcaller and other playable origins.\n\nThis historical build predates the NeoForge configuration change. Use an older matching 26.3 installation or choose Bloodlines 6.4.0 or later for NeoForge 26.3.0.97."
         }
       ],
       "screenshots": [
         {
-          "image": "media/2e10da726b0ed90a3742d78ea7136422bf4ecff89715b5ee01b52df1cb184284.png",
-          "caption": "Stormcaller in the bloodline chooser. Turn the model and preview its abilities before you decide."
+          "image": "media/05c902688ba21535765d52b4784a9b49034a3ca4a5bab4e3319330bbdb3b596c.png",
+          "caption": "Preview the Werewolf’s abilities and appearance in the Moonlit theme."
         },
         {
           "image": "media/e6650264ebbe9925cae86a2f90f1055445fd1fee7864aad9aeb6dc15dc7e18ac.png",
           "caption": "Cycle Difficulty past Hard to start a Bloodlines world."
         },
         {
-          "image": "media/09abc4a7bffbd3af1a66f77503159120e202492f09f6ff3a3259ca9d8b40a9a1.png",
-          "caption": "The ferryman’s daughter asks you to choose how you will protect the crossing."
+          "image": "media/8da385eab49e54031561ac1375e0bbe182716b5cc249f67dd82fe6a820305b5a.png",
+          "caption": "At nightfall the Werewolf takes wolf form until dawn."
         },
         {
-          "image": "media/706ebc914ada64c014e3fbf6e856ba2b6fe2a1193789a0bd5d3bd7aad580d9a9.png",
-          "caption": "Shrunk standing on the woodland platform in the Minecraft 1.20.1 chooser."
+          "image": "media/511fff2439cc346a3698f5191869227ed6d23678a964e9cc66c064428c0a742d.png",
+          "caption": "A poppy towers over a two-pixel-tall Shrunk player."
         },
         {
-          "image": "media/6e3bce40a56a42b6198784a415e41da7ff986857c6574d154a6a34b2d08e1549.png",
-          "caption": "Shrunk at one sixteenth of the usual height, with a matching shadow and camera."
+          "image": "media/561876c4904667f3d92c96f4daab76dd258e3a7c1eca5657f97500174ef42902.png",
+          "caption": "A Dryad takes in the sunlight under the cherry blossoms."
         },
         {
-          "image": "media/d567eedaf79140c2ac0b7dc1d046dfeec4a02a573e02f36b62a0a79568a50362.png",
-          "caption": "Previewing a Werewolf in the mountain scene."
-        },
-        {
-          "image": "media/1ad42a48f9d70543347e98faef55c76b6a7d06bc52b4837666daacba64f4ac61.png",
-          "caption": "The wolf form in third person on Minecraft 1.20.1."
-        },
-        {
-          "image": "media/f10bb16eb81b64bf2c9ee8bb7887fa3aa91e6c356c48aa259a9f142fe6fb7b56.png",
-          "caption": "Three slimes in a cherry grove."
-        },
-        {
-          "image": "media/0839c00f3a1b14af6692c3de2131a6f12593ce764e376acc4fab259bcd369613.png",
-          "caption": "A Delver’s headlamp lighting an underground vein."
-        },
-        {
-          "image": "media/93b658f34f93a3dbea97e0d90383c283e4b38e5c96ab4c14c6876822a1692177.png",
-          "caption": "Editing a custom bloodline in Lua."
-        },
-        {
-          "image": "media/888888fd22aedb0c831e84e9b4b0e30fc07448999af250bde2fa7769dd84a953.png",
-          "caption": "Building traits and abilities in the visual editor."
-        },
-        {
-          "image": "media/3b048d1d46da417d0bab4612c92f6eaacf4d0911b16885b313308a2e9a29d48e.png",
-          "caption": "A Merling explores a coral reef."
-        },
-        {
-          "image": "media/e283bf6d540dbfe6baab6eb5626426e10912a9925d1328ab1e4f1d35a21f2867.png",
-          "caption": "A Kitsune in fox form."
-        },
-        {
-          "image": "media/7d7e4d1d156e54cb88f4c268626afd372d0dca32df17f1a513413b1606b33327.png",
-          "caption": "A spell takes shape in the grove."
-        },
-        {
-          "image": "media/b70524b0323fbd19c133ad4e7a4385210dce792d0f4acc2069a8e15de9e569f8.png",
-          "caption": "Calling down lightning at sunset."
-        },
-        {
-          "image": "media/29f29a9bf649d031223717766e3f5f0b54ea90fa1c55c5adc710522fab85f884.png",
-          "caption": "A figure in the last light of day."
-        },
-        {
-          "image": "media/f7c0ee9df770dcbe6efff7d47b1c1cd05eb4a2e9eb533a05ca9261cee79f74e4.png",
-          "caption": "A fiery ritual on the mountain."
-        },
-        {
-          "image": "media/26d3e3cfc858ae6adfe4e1d140dc783d2843a13f00a214e048a3bdafd97a6cf6.png",
-          "caption": "Choosing a path after the End."
-        },
-        {
-          "image": "media/376b07c464a2c4612633b65f1f9b33bfb4ded900093b3d442112d6fbe2c15349.png",
-          "caption": "The Avian bloodline and its abilities."
+          "image": "media/ecc50f059575ca4b143c1b240eb07fb880cf6d85c9da8805b4d808ee12cea9a9.png",
+          "caption": "In Borrowed Names, choose whether to guard the families or hunt the collectors."
         }
       ]
     }

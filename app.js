@@ -1,6 +1,7 @@
 import { drawLandscape } from './landscape.js'
 import { banner, escapeText as esc } from './banner.js'
 import { icon } from './icons.js'
+import { statsFor, trackedURL } from './downloads.js'
 import {loadCatalog, preview, demo, loadError} from './source.js'
 
 const $ = selector => document.querySelector(selector)
@@ -81,15 +82,13 @@ function setView(mode) {
 }
 function home() {
   const files = mods.flatMap(m => m.files)
-  const featured = mods.find(m=>m.id==='bloodlines' && m.files.length) || mods.find(m=>m.files.length)
   main.innerHTML = `
-    <section class="hero">
-      <div class="wrap">
+    <section class="wrap hero">
+      <div class="hero-copy">
         <h1>Whimsy <span>Mods</span></h1>
         <p>My mods for Minecraft Java Edition.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#mods">${icon('box',19)} Browse mods</a>
-          ${featured ? `<a class="btn" href="#mod/${featured.id}/files">${icon('download',18)} ${esc(featured.name)} ${esc(featured.files[0].version)}</a>`:''}
         </div>
       </div>
     </section>
@@ -140,6 +139,32 @@ function clearFilters() {
   home()
   $('#search').focus({preventScroll:true})
 }
+
+const countFormat = new Intl.NumberFormat('en-US')
+function downloadCounts(mod) {
+  const stats = statsFor(mod)
+  const sources = [['site','Whimsy Mods'], ['curseforge','CurseForge'], ['modrinth','Modrinth']]
+    .filter(([key]) => Object.hasOwn(stats, key))
+  const known = sources.map(([key]) => stats[key]).filter(Number.isFinite)
+  const total = known.reduce((sum, n) => sum+n, 0)
+  const partial = known.length < sources.length
+  const missing = '<span title="Count unavailable" aria-label="Count unavailable">—</span>'
+  const aggregate = known.length ? countFormat.format(total) + (partial ? '+' : '') : missing
+  return `<strong>${icon('download',15)} ${aggregate} ${total===1 && !partial ? 'download' : 'downloads'}</strong>` +
+    sources.map(([key,name]) => `<span class="source-count ${key}">${key==='site'
+      ? '<img src="assets/brand.svg" width="17" height="17" alt="">' : icon(key,15)}
+      ${name} <b>${Number.isFinite(stats[key]) ? countFormat.format(stats[key]) : missing}</b></span>`).join('')
+}
+function downloadStats(mod) {
+  return demo ? '' : `<div class="downloads" id="downloads-${esc(mod.id)}" data-stats="${esc(mod.id)}">${downloadCounts(mod)}</div>`
+}
+window.addEventListener('whimsy-stats', () => {
+  for (const element of $$('[data-stats]')) {
+    const mod = mods.find(m => m.id === element.dataset.stats)
+    if (mod) element.innerHTML = downloadCounts(mod)
+  }
+})
+
 function renderCards() {
   const { search, version, loader, sort } = filters
   const results = mods.filter(m => {
@@ -163,12 +188,13 @@ function renderCards() {
     if (version) params.set('mc',version)
     if (loader) params.set('loader',loader)
     const href = params.size ? root + '/files?' + params : root
-    return `<a class="mod-card" href="${esc(href)}" aria-label="${esc(m.name)}" aria-describedby="summary-${m.id}">
+    return `<a class="mod-card" href="${esc(href)}" aria-label="${esc(m.name)}" aria-describedby="summary-${m.id}${demo?'':' downloads-'+m.id}">
       ${banner(m)}
       <div class="card-body">
         ${preview && !m.published ? '<span class="draft-label">Draft</span>' : ''}
         <div class="edition"><strong>${esc(m.name)}</strong>${files[0]?`<span>v${esc(files[0].version)}</span>`:''}</div>
         <p class="summary" id="summary-${m.id}">${esc(m.summary)}</p>
+        ${downloadStats(m)}
         <div class="card-foot">
           <div class="compat">
             ${mc.length ? `<span title="Minecraft ${mc.map(esc).join(', ')}">${grass}${esc(mc[0])}${mc.length>1?` +${mc.length-1}`:''}</span>`:''}
@@ -200,7 +226,8 @@ function download(file, mod, content, css = 'btn') {
   const jar = /^media\/[a-f0-9]{64}\.jar$/.test(file.url)
   if (!jar && !/^https:\/\//i.test(file.url)) return ''
   const filename = /^[a-z0-9][\w.+-]{0,159}\.jar$/i.test(file.filename || '') ? file.filename : [mod.id, file.version, file.loader, file.minecraft].join('-').replace(/[^a-z0-9._-]/gi,'_')+'.jar'
-  return `<a href="${esc(file.url)}" ${jar ? `download="${filename}"` : ext} aria-label="Download ${esc(mod.name)} ${esc(file.version)} for ${esc(file.loader)} ${esc(file.minecraft)}" class="${css}">${content}</a>`
+  const href = jar && !demo && !preview ? trackedURL(mod,file) : file.url
+  return `<a href="${esc(href)}" ${jar ? `download="${filename}"` : ext} aria-label="Download ${esc(mod.name)} ${esc(file.version)} for ${esc(file.loader)} ${esc(file.minecraft)}" class="${css}">${content}</a>`
 }
 function platforms(mod) {
   const links = [['curseforge','CurseForge'],['modrinth','Modrinth'],['github','GitHub'],['website','Website']]
@@ -312,24 +339,39 @@ function overview(m) {
     ${m.screenshots.length ? `<section class="panel block"><div class="strip">${m.screenshots.slice(0,3).map(screenshot).join('')}</div><a href="#mod/${m.id}/screenshots" class="inline-link">View screenshots (${m.screenshots.length}) ${icon('arrow-right',17)}</a></section>` : ''}`
 }
 function filesTab(m) {
-  return `<section class="panel block"><h2 class="section-title">${icon('files')} Files</h2>
-    ${m.files.length ? `<div class="filter-row">${select('mc','Minecraft version','box','All versions',versions(m.files))}
-      ${select('platform','Mod loader','layers','All loaders',loaders(m.files))}</div><p class="matching" aria-live="polite"></p><div id="releases"></div>`:
-      '<p class="muted">No files yet.</p>'}</section>`
+  return `<section class="panel block files-panel">
+    <div class="files-head">
+      <h2 class="section-title">${icon('files')} Files <span class="matching" aria-live="polite"></span></h2>
+      ${m.files.length ? `<div class="filter-row">${select('mc','Minecraft version','box','All versions',versions(m.files))}
+        ${select('platform','Mod loader','layers','All loaders',loaders(m.files))}</div>` : ''}
+    </div>
+    ${m.files.length ? '<div id="releases"></div>' : '<p class="muted">No files yet.</p>'}</section>`
+}
+function releaseRow(m, f) {
+  const title = f.title && f.title !== `${m.name} ${f.version} - ${f.loader} ${f.minecraft}` ? f.title : ''
+  const label = f.notes ? 'Changelog' : 'Details'
+  const heading = `
+    ${title ? `<span class="release-title">${esc(title)}</span>` : ''}
+    <span class="file-heading"><strong>v${esc(f.version)}</strong><span class="chip ${esc(f.channel)}">${esc(f.channel)}</span></span>
+    <span class="meta" title="Minecraft ${esc(f.minecraft)}">${grass}<span class="mc-label">Minecraft</span> ${esc(f.minecraft)}</span>
+    <span class="meta">${icon('layers',15)} ${esc(f.loader)}</span>`
+  const info = f.description || f.notes
+    ? `<details class="release-info">
+        <summary class="release-header">${heading}<span class="expand">${label} ${icon('chevron-down',15)}</span></summary>
+        <div class="release-body">
+          ${f.description ? `<p class="release-desc">${esc(f.description)}</p>` : ''}
+          ${f.notes ? `<p class="description">${esc(f.notes)}</p>` : ''}
+        </div>
+      </details>`
+    : `<div class="release-info release-header">${heading}</div>`
+  return `<div class="release">${info}${download(f,m, f.url ? icon('download',16)+'<span>Download</span>' : 'Preview')}</div>`
 }
 function renderFiles(m) {
   const ver = $('#mc').value, loader = $('#platform').value
   const matches = m.files.filter(f => (!ver || f.minecraft===ver) && (!loader || f.loader===loader))
-  $('.matching').textContent = matches.length + (matches.length === 1 ? ' matching release' : ' matching releases')
-  $('#releases').innerHTML = matches.map((f,i) =>
-    `<div class="release"><div class="release-info">
-      <div class="file-heading"><strong>${esc(f.title || (m.name+' '+f.version))}</strong><span class="chip ${esc(f.channel)}">${esc(f.channel)}</span></div>
-      <p class="meta">${grass} Minecraft ${esc(f.minecraft)} ${icon('layers',15)} ${esc(f.loader)}</p>
-      ${f.description ? `<p class="release-desc">${esc(f.description)}</p>`:''}
-      ${f.notes ? `<details ${i===0?'open':''}><summary>Changelog</summary><p class="description">${esc(f.notes)}</p></details>`:''}
-      ${/^media\/[a-f0-9]{64}\.jar$/.test(f.url) ? `<details class="checksum"><summary>SHA-256</summary><code>${esc(f.url.slice(6,-4))}</code></details>`:''}
-    </div>${download(f,m, f.url ? icon('download',17)+' Download' : 'Preview')}</div>`
-  ).join('') || '<p class="muted">No files for this combination. Try another version or loader.</p>'
+  $('.matching').textContent = matches.length
+  $('#releases').innerHTML = matches.map(f => releaseRow(m,f)).join('') ||
+    '<p class="muted">No files for this combination. Try another version or loader.</p>'
 }
 function detail(m, route) {
   let [tab,query] = route.split('?')
@@ -339,7 +381,10 @@ function detail(m, route) {
   const tabs = [['','book-open','Overview'],['files','files','Files'],['screenshots','images','Screenshots'],['feedback','circle-question-mark','Feedback']]
   if (!tabs.some(([key])=>key===tab)) tab=''
   main.innerHTML = `<article class="wrap detail" data-panel="${esc(tab||'overview')}" style="--mod:${accent}">
-    <div class="page-nav"><a href="#mods">${icon('arrow-left',17)} All mods</a>${icon('chevron-right',15)} ${esc(m.name)}</div>
+    <div class="detail-head">
+      <div class="page-nav"><a href="#mods">${icon('arrow-left',17)} All mods</a>${icon('chevron-right',15)} ${esc(m.name)}</div>
+      ${downloadStats(m)}
+    </div>
     <h1 class="sr">${esc(m.name)} by Whimsy</h1>
     ${banner(m,'detail')}
     <nav aria-label="Mod details" class="tabs">${tabs.map(([key,glyph,label]) =>

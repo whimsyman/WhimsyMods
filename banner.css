@@ -41,4 +41,19 @@
   .wm-detail .wm-title span{font-size:max(28px,calc(var(--wm-scale) * 1.19))}
   .wm-title small{margin-top:1.2cqi;font-size:21px}
 }
+/* The public catalog uses shallower landscapes than the artwork preview in the editor. */
+.mod-card .wm-card{aspect-ratio:4.75;min-height:80px}
+.mod-card .wm-art{height:96%;left:5%;width:28%}
+.mod-card .wm-title{padding:2cqi 0 3cqi;margin-left:35%;width:62%}
+.mod-card .wm-title span{font-size:max(25px,calc(var(--wm-scale) * .82))}
+.detail .wm-detail{min-height:clamp(90px,12vw,138px)}
+.detail .wm-art{width:22%;height:110%;left:11%;filter:drop-shadow(0 .4cqi 0 #140d2b54)}
+.detail .wm-title{margin-left:35%;width:57%;padding:1.4cqi 0 1.9cqi;filter:drop-shadow(0 .35cqi 0 var(--outline))}
+.detail .wm-title span{font-size:max(30px,calc(var(--wm-scale) * .67))}
+.detail .wm-title small{font-size:max(17px,2.75cqi);margin-top:.4cqi}
+@container (max-width:600px){
+  .detail .wm-art{left:5%;width:28%}
+  .detail .wm-title{margin-left:36%;width:61%}
+  .detail .wm-title span{font-size:max(28px,var(--wm-scale))}
+}
 @media(prefers-reduced-motion:reduce){.wm-banner .wm-art{transition:none}}
