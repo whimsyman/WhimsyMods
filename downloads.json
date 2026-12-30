@@ -1,6 +1,6 @@
 {
   "keystone": {
-    "site": 13,
+    "site": 14,
     "tag": "downloads-keystone",
     "files": {
       "media/c06723c0b9da04387cb9a79e0f2158be088d75e1cba34e1035a9c0d23ca20ed7.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-keystone/keystone-2.0.0-fabric-mc26.3.jar",
@@ -17,12 +17,23 @@
       "media/4cd40d2247cf1e33075993bc4ff0512ddef10f3c92cf361d5f10a49625753b1c.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-keystone/keystone-1.0.jar"
     },
     "curseforgeId": "1720109",
-    "curseforge": 141
+    "curseforge": 154
   },
   "bloodlines": {
-    "site": 31,
+    "site": 33,
     "tag": "downloads-bloodlines",
     "files": {
+      "media/ff410b0c65beb16190939af82b9e5c68b7479217c39cf877f950db2eb96dcbfd.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-9.1.0-26.4.1.jar",
+      "media/dca51a1a8d1fc30fcbe922134a816ab2a6c7361e07f80dcf27947c283efc648a.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-fabric-9.1.0-mc26.4.1.jar",
+      "media/703c3fa309ff5da1703ffbe6a6982fc581b6eef4c0f27bbb3a8cb4830fec917e.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-forge-9.1.0-mc26.4.1.jar",
+      "media/3f425d45c2d46d485eacf9c6c983947e738c18ef00c4abab827e942d747eb7ac.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-9.1.0-26.4.jar",
+      "media/33bf921c118de7f9293becd272586b0b01dd2e0154c604e65130195b5c687baa.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-fabric-9.1.0-mc26.4.jar",
+      "media/ab658f38f779b3e5606b92da27d3edc762f9258d667c5c8e97712ec2698c487f.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-forge-9.1.0-mc26.4.jar",
+      "media/d4d273ead3f3b34d7da3656b7a25c085644e55449a00076832cd14131cfc119b.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-9.1.0.jar",
+      "media/d5c2f2d25b0a6f5d6c8463f5b8f78ead181d403878a769878f6ba7a16dfd02c0.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-9.1.0-1.21.1.jar",
+      "media/efc0572fde8bd12cdfb279e0e002464b74288f8227d225fbd82a97f5e675a768.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-forge-9.1.0-mc1.20.1.jar",
+      "media/2bcb627dc99d8602e21a057f69571869ac11f921105cb51ed163b8993a9feea2.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-fabric-9.1.0-mc1.20.1.jar",
+      "media/f5ade5cd5814e8c8e247d672dae5d5db78f16ee1bfa92b952e4ba88d5f7ea0e5.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-neoforge-9.1.0-mc1.20.1.jar",
       "media/48dbd8bc90278f42ccca95df7eb1056c37ce1f507c812b7388eab17c68febbc2.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-9.0.0-26.4.1.jar",
       "media/f80f66694c47066b367bc469be75604abf7a7ac716a7dc27c95443c98b2c05ff.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-fabric-9.0.0-mc26.4.1.jar",
       "media/03111ee3f9d20eab1a54b79da6b3a79678c288c52d8ac0d873382681306c94f7.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-forge-9.0.0-mc26.4.1.jar",
@@ -58,6 +69,6 @@
       "media/3920e96e72f21329a78119251393aadd73fcc4bcdee3a0fca347412ffdb39502.jar": "https://github.com/whimsyman/WhimsyMods/releases/download/downloads-bloodlines/bloodlines-4.0.0.jar"
     },
     "curseforgeId": "1703498",
-    "curseforge": 599
+    "curseforge": 640
   }
 }
