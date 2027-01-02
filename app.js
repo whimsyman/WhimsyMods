@@ -1,5 +1,5 @@
-import { drawLandscape } from './landscape.js'
 import { banner, escapeText as esc } from './banner.js'
+import { workshopArt } from './landscape.js?v=workshop'
 import { icon } from './icons.js'
 import { statsFor, trackedURL } from './downloads.js'
 import {loadCatalog, preview, demo, loadError} from './source.js'
@@ -14,33 +14,41 @@ const distinct = list => [...new Set(list.filter(Boolean))]
 const versions = list => distinct(list.map(f => f.minecraft)).sort((a, b) => b.localeCompare(a, 'en', {numeric:true}))
 const loaders = list => distinct(list.map(f => f.loader))
 const ext = 'target="_blank" rel="noopener noreferrer"'
-const narrow = matchMedia('(max-width: 580px)')
-function paintScene() {
-  const canvas = $('.panorama')
-  if (canvas) drawLandscape(canvas, document.documentElement.classList.contains('light'), narrow.matches)
-}
-narrow.addEventListener('change',paintScene)
+const previewTheme = document.documentElement.dataset.previewTheme
 $('#year').textContent = new Date().getFullYear()
 $$('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 20))
 function theme(light) {
   document.documentElement.classList.toggle('light', light)
-  $('meta[name="theme-color"]').content = light ? '#ffffff' : '#10192e'
-  paintScene()
+  $('meta[name="theme-color"]').content = light ? '#faf9ff' : '#151429'
+  const scene = $('.panorama')
+  if (scene) scene.outerHTML = workshopArt(light)
   $('#theme').innerHTML = icon(light ? 'moon' : 'sun',21)
   $('#theme').ariaLabel = $('#theme').title = `Switch to ${light ? 'dark' : 'light'} mode`
-  try { localStorage.setItem('wm-theme', light ? 'light' : 'dark') } catch {}
 }
-try { theme(localStorage.getItem('wm-theme') !== 'dark') } catch { theme(true) }
-$('#theme').onclick = () => theme(!document.documentElement.classList.contains('light'))
+theme(document.documentElement.classList.contains('light'))
+$('#theme').onclick = () => {
+  const light = !document.documentElement.classList.contains('light')
+  theme(light)
+  if (!previewTheme) {
+    try { localStorage.setItem('wm-theme', light ? 'light' : 'dark') } catch {}
+  }
+}
 function menu(open) {
   $('#menu').setAttribute('aria-expanded', open)
   $('#menu').innerHTML = icon(open ? 'x' : 'menu')
   $('#nav').classList.toggle('open', open)
 }
-$('#menu').onclick = () => menu(!$('#nav').classList.contains('open'))
+$('#menu').onclick = () => {
+  const open = !$('#nav').classList.contains('open')
+  menu(open)
+  if (open) $('.nav a').focus({preventScroll:true})
+}
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') menu(false)
-  if (e.key === '/' && !e.ctrlKey && !e.altKey && !e.metaKey && $('#search') && e.target !== $('#search')) {
+  if (e.key === 'Escape' && $('#nav').classList.contains('open')) {
+    menu(false)
+    $('#menu').focus()
+  }
+  if (e.key === '/' && !e.ctrlKey && !e.altKey && !e.metaKey && $('#search') && !e.target.closest('input,select,textarea,[contenteditable]')) {
     e.preventDefault()
     $('#search').focus()
   }
@@ -70,23 +78,24 @@ function bindSelect(id, callback) {
 }
 const grass = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#8d593a" d="M1 1h14v14H1z"/><path fill="#bb8051" d="M1 8h4v3H1zm6 2h2v2H7zm5-3h3v4h-3zM4 13h3v2H4z"/><path fill="#76442e" d="M7 7h3v2H7zm3 5h4v2h-4z"/><path fill="#55903b" d="M1 1h14v6h-4v1H9V6H5v2H3V6H1z"/><path fill="#90c64b" d="M1 1h14v3h-4V3H8v2H5V3H3v1H1z"/><path fill="#c6e67d" d="M2 1h4v1H2zm8 0h3v1h-3z"/></svg>'
 const chest = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 20 20" shape-rendering="crispEdges"><path fill="#251d31" d="M1 3h18v15H1z"/><path fill="#985033" d="M2 4h16v5H2zm0 6h16v7H2z"/><path fill="#d98936" d="M2 4h15v4H2zm0 6h15v6H2z"/><path fill="#ffc757" d="M2 4h15v1H2zm0 1h2v3H2zm0 5h2v6H2zm4 0h9v1H6z"/><path fill="#49313f" d="M8 7h4v6H8z"/><path fill="#ccccda" d="M9 8h2v4H9z"/><path fill="white" d="M9 8h2v2H9z"/></svg>'
-const scene = '<canvas class="panorama" aria-hidden="true"></canvas>'
+const scene = () => workshopArt(document.documentElement.classList.contains('light'))
 let expanded = false
 let viewMode = 'grid'
-try { if (localStorage.getItem('wm-view') === 'list') viewMode = 'list' } catch {}
+try { if (!previewTheme && localStorage.getItem('wm-view') === 'list') viewMode = 'list' } catch {}
 function setView(mode) {
   viewMode = mode
   $('#results').classList.toggle('rows', mode === 'list')
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === mode))
-  try { localStorage.setItem('wm-view', mode) } catch {}
+  try { if (!previewTheme) localStorage.setItem('wm-view', mode) } catch {}
 }
 function home() {
   const files = mods.flatMap(m => m.files)
   main.innerHTML = `
     <section class="wrap hero">
+      ${scene()}
       <div class="hero-copy">
         <h1>Whimsy <span>Mods</span></h1>
-        <p>My mods for Minecraft Java Edition.</p>
+        <p>Mods for Minecraft Java Edition</p>
         <div class="hero-actions">
           <a class="btn primary" href="#mods">${icon('box',19)} Browse mods</a>
         </div>
@@ -117,7 +126,6 @@ function home() {
       <h2>Mods coming soon</h2>
       <p>Check back here for my first release.</p>
     </section>`}`
-  paintScene()
   if (mods.length) {
     setView(viewMode)
     $$('[data-view]').forEach(button=>button.onclick=()=>setView(button.dataset.view))
@@ -192,15 +200,18 @@ function renderCards() {
       ${banner(m)}
       <div class="card-body">
         ${preview && !m.published ? '<span class="draft-label">Draft</span>' : ''}
-        <div class="edition"><strong>${esc(m.name)}</strong>${files[0]?`<span>v${esc(files[0].version)}</span>`:''}</div>
-        <p class="summary" id="summary-${m.id}">${esc(m.summary)}</p>
-        ${downloadStats(m)}
-        <div class="card-foot">
+        <div class="edition">
+          <strong>${esc(m.name)}</strong>
+          ${files[0]?`<span>v${esc(files[0].version)}</span>`:''}
           <div class="compat">
             ${mc.length ? `<span title="Minecraft ${mc.map(esc).join(', ')}">${grass}${esc(mc[0])}${mc.length>1?` +${mc.length-1}`:''}</span>`:''}
             ${supported.length ? `<span>${icon('layers',15)}${supported.map(esc).join(' · ')}</span>`:''}
             ${m.category?`<span>${esc(m.category)}</span>`:''}
           </div>
+        </div>
+        <p class="summary" id="summary-${m.id}">${esc(m.summary)}</p>
+        <div class="card-foot">
+          ${downloadStats(m)}
           <span class="view">View mod ${icon('arrow-right',17)}</span>
         </div>
       </div>
@@ -212,13 +223,12 @@ function renderCards() {
 
 function about() {
   main.innerHTML = `<section class="wrap about">
-    <div class="about-art">${scene}<img src="assets/brand.svg" width="120" height="120" alt=""></div>
+    <div class="about-art">${scene()}<img src="assets/brand.svg" width="120" height="120" alt=""></div>
     <h1>Hi, I’m Steven!</h1>
     <p>I make mods for Minecraft Java Edition. You can find my releases here, including older versions if you’re playing on a world you haven’t updated yet.</p>
     <div class="about-links"><a class="btn primary" href="#mods">${icon('box',18)} My mods</a>
       <a class="btn" href="https://github.com/whimsyman" ${ext}>${icon('github',18)} GitHub ${icon('arrow-up-right',16)}</a></div>
   </section>`
-  paintScene()
 }
 
 function releaseTitle(mod, file) {
@@ -459,6 +469,13 @@ try {
   mods = await loadCatalog()
   window.addEventListener('hashchange', route)
   route()
+  if (previewTheme && window.parent !== window && $('#mods')) {
+    // The inert preview has an opaque origin. Only report its public theme.
+    const images = $$('.panorama img, .wm-art')
+    Promise.all([document.fonts.ready, ...images.map(image => image.decode())]).then(() => {
+      window.parent.postMessage({type:'whimsy-mods-ready', theme:previewTheme}, '*')
+    }).catch(() => {}) // The parent keeps the snapshot if an asset is missing.
+  }
 } catch (error) {
   console.error(error)
   main.innerHTML = loadError

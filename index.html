@@ -3,18 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#faf9ff">
   <meta name="description" content="Explore Minecraft mods by Whimsy. Find downloads, supported versions, screenshots and release notes.">
   <meta property="og:title" content="Whimsy Mods">
-  <meta property="og:image" content="https://mods.justloofy.dev/assets/cottage-day.webp">
+  <meta property="og:image" content="https://mods.justloofy.dev/assets/meadow.png?v=workshop">
+  <meta property="og:image:alt" content="A purple mushroom, potions and a pickaxe in a lamplit workshop.">
   <title>Whimsy Mods · Minecraft mods by Whimsy</title>
   <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/pixelify.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/nunito.woff2" crossorigin>
-  <script>try{document.documentElement.classList.toggle('light',localStorage.getItem('wm-theme')!=='dark')}catch{}</script>
-  <link rel="stylesheet" href="banner.css">
-  <link rel="stylesheet" href="site.css">
-  <script type="module" src="app.js"></script>
+  <script>
+    // A gallery preview has its own lighting, including when storage is blocked.
+    const params = new URLSearchParams(location.search)
+    const lighting = params.has('preview') && params.get('theme')
+    let day = true
+    if (lighting === 'day' || lighting === 'night') {
+      day = lighting === 'day'
+      document.documentElement.dataset.previewTheme = lighting
+    } else {
+      try { day = localStorage.getItem('wm-theme') !== 'dark' } catch {}
+    }
+    document.documentElement.classList.toggle('light', day)
+  </script>
+  <link rel="stylesheet" href="banner.css?v=workshop">
+  <link rel="stylesheet" href="site.css?v=workshop">
+  <script type="module" src="app.js?v=workshop"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>

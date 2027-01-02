@@ -42,10 +42,10 @@
   .wm-title small{margin-top:1.2cqi;font-size:21px}
 }
 /* The public catalog uses shallower landscapes than the artwork preview in the editor. */
-.mod-card .wm-card{aspect-ratio:4.75;min-height:80px}
-.mod-card .wm-art{height:96%;left:5%;width:28%}
+.mod-card .wm-card{aspect-ratio:3.85;min-height:92px}
+.mod-card .wm-art{height:88%;left:5%;width:28%}
 .mod-card .wm-title{padding:2cqi 0 3cqi;margin-left:35%;width:62%}
-.mod-card .wm-title span{font-size:max(25px,calc(var(--wm-scale) * .82))}
+.mod-card .wm-title span{font-size:max(25px,calc(var(--wm-scale) * .91))}
 .detail .wm-detail{min-height:clamp(90px,12vw,138px)}
 .detail .wm-art{width:22%;height:110%;left:11%;filter:drop-shadow(0 .4cqi 0 #140d2b54)}
 .detail .wm-title{margin-left:35%;width:57%;padding:1.4cqi 0 1.9cqi;filter:drop-shadow(0 .35cqi 0 var(--outline))}
